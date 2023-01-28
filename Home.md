@@ -1,5 +1,3 @@
-# COLLAB WIKI
-
 Welcome to the Very Engineer collab wiki!
 
 We can use this wiki to document all the work we collaborate on.
