@@ -1,5 +1,4 @@
 Single board computers
------------------------
 
 | Board | Manufacturer | Processor | Memory | Tested | Notes
 | :---- | :----------- | :-------- | -----: | :----: | :------
