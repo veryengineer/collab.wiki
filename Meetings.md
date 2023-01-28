@@ -1,5 +1,3 @@
-# Meeting logs
-
 ### 2023-01-28 Kickoff
 
 We held the first kickoff meeting at January 28th, 2023 on Twitter spaces
