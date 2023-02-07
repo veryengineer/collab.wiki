@@ -276,6 +276,12 @@ Run configure with options:
 Make it:
 
 `
+make -j$(nproc)
+`
+
+Check it:
+
+`
 make check
 `
 
