@@ -261,6 +261,13 @@ sudo apt dist-upgrade
 ## Build (without sudo):
 
 
+Clean build cache:
+
+`
+make distclean
+`
+
+
 Run autogen:
 
 `
