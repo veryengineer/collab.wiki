@@ -330,6 +330,6 @@ As long as the regression tests passed True then your local build environment fo
 
 #
 
-# _Very Nice Work and Much Well Done!_
+# _Very nice work and Much well done!_
 
-# _Let's Build...  and have Fun!_
+# _Let's Build...  and have Such fun!_
