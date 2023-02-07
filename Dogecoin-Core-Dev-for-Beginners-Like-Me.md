@@ -162,6 +162,13 @@ origin  https://github.com/DogestMaximus/dogecoin (push)
 upstream        https://github.com/dogecoin/dogecoin (fetch)
 upstream        https://github.com/dogecoin/dogecoin (push)
 ````
+
+Checkout the development branch:
+
+`
+git checkout -b 1.14.7-dev upstream/1.14.7-dev
+`
+
 #
 ## Time to build
 
