@@ -4,7 +4,7 @@ _A more detailed set of instructions with different OS and options can be found 
 
 ### 1st things:
 
-- Setup Linux Workstation
+- Setup Linux Workstation (These are instructions for Debian/Ubuntu)
 - Setup GitHub account
 - Secure GitHub account with 2FA (Authenticator Recommended)
 - Generate SSH keys and link to GitHub account
@@ -219,7 +219,7 @@ Now we can build:
 Install build tools and dependencies:
 
 ```
-sudo apt install build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-system-dev libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev libboost-test-dev libboost-thread-dev
+sudo apt install build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-system-dev libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev libboost-test-dev libboost-thread-dev autoconf binutils-gold ca-certificates curl faketime git-core libtool pkg-config python bison
 ```
 
 Install optional tools:
