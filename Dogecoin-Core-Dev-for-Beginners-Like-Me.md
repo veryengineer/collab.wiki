@@ -1,6 +1,6 @@
 # Dogecoin Core Development for beginners
 
-_A more detailed set of instructions with different OS and options can be found [HERE](https://github.com/dogecoin/dogecoin/blob/master/doc/build-unix.md#ubuntu--debian-example) on Dogecoin GitHub
+_A more detailed set of instructions with different OS and options can be found [HERE](https://github.com/dogecoin/dogecoin/blob/master/doc/build-unix.md#ubuntu--debian-example) on Dogecoin GitHub_
 
 ### 1st things:
 
