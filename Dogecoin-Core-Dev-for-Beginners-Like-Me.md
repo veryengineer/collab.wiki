@@ -92,7 +92,7 @@ git config --global --add safe.directory /home/dogecoin
 Change working directory to dogecoin:
 
 ```
-cd /dogecoin
+cd dogecoin
 ```
 
 Get familiar with git:
@@ -166,7 +166,7 @@ upstream        https://github.com/dogecoin/dogecoin (push)
 Checkout the development branch:
 
 ```
-git checkout -b 1.14.7-dev upstream/1.14.7-dev
+git checkout -b 1.14.7-dev
 ```
 
 #
