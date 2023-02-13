@@ -166,7 +166,7 @@ upstream        https://github.com/dogecoin/dogecoin (push)
 Checkout the development branch:
 
 ```
-git checkout -b 1.14.7-dev
+git checkout -b 1.14.7-dev-depends upstream/1.14.7-dev
 ```
 
 #
