@@ -9,6 +9,8 @@ Single board computers
 | [Raspberry Pi 3B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/) | Sony UK | Quad Core Broadcom BCM2837A0 ARM Cortex A53 (ARMv8) 1.2GHz | 1GB | ✅ | Tested to work with 1.14.6, MicroSD
 | [Raspberry Pi 3B+](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/) | Sony UK | Quad Core Broadcom BCM2837B0 ARM Cortex A53 (ARMv8) 1.4GHz| 1GB | ✅ | Tested to work with 1.14.6, MicroSD
 | [Raspberry Pi 4B](https://static.raspberrypi.org/files/product-briefs/Raspberry-Pi-4-Product-Brief.pdf) | Sony UK | Quad Core Broadcom BCM2711 Cortex-A72 (ARMv8) 1.5GHz | 4GB/8GB | ✅ | Tested to work with 1.14.6, MicroSD
+| [RK3328](https://www.rock-chips.com/a/en/products/RK33_Series/2018/0514/900.html) | Rockchip | Quad-core Cortex-A35 | 2GB/4GB | ⏳
+| RK3568 | Rockchip | Quad-Core Cortex-A55 | 4GB | ⏳
 
 
 
