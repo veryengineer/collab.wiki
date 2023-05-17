@@ -63,3 +63,5 @@ The output should match this:
 
 
 *It is important to choose a quality USB C - USB A cable per Raspberry Pi 4 documentation
+
+
