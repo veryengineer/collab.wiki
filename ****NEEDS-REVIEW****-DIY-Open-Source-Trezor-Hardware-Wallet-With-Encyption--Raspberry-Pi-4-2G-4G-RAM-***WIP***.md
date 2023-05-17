@@ -76,8 +76,10 @@ Insert the MicroSD into the USB to MicroSD Adpater and connect to PC or Laptop U
 
 Open a terminal in the present working directory and use the following dd command to flash the image:
 
+*Proceed with CAUTION as dd is a potentially destructive write command without confirmation
+
 ```
-dd if=pitrezor-raspberrypi4-64-1.12.1.0.img of=/dev/sdX bs=4M conv=fsync status=progress
+sudo dd if=pitrezor-raspberrypi4-64-1.12.1.0.img of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 Where "sdX" is replaced by your drive letter (Type `lsblk` to locate specific drive letter) i.e. 
 
@@ -93,5 +95,5 @@ sdb      8:16   1  29.8G  0 disk
 ├─sdb1   8:17   1    48M  0 part 
 └─sdb2   8:18   1    40M  0 part 
 ```
-
+In this case "sdb" is the actual MicroSD that is to be flashed
 
