@@ -1,4 +1,4 @@
-# Open Source Trezor Hardware Wallet With Offline Encryption -Raspberry Pi 4 2G/4G RAM
+# Open Source Trezor Hardware Wallet With -Raspberry Pi 4 2G/4G RAM
 
 ## Please read the following disclaimer carefully before proceeding with the construction or use of a DIY hardware wallet. By engaging in any activities related to the DIY hardware wallet, you acknowledge and agree to the terms outlined below:
 
