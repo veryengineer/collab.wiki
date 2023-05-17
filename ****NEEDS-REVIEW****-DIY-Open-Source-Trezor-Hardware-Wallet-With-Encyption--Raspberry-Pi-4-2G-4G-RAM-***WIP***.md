@@ -65,3 +65,33 @@ The output should match this:
 *It is important to choose a quality USB C - USB A cable per Raspberry Pi 4 documentation
 
 
+## Flashing the MicroSD Card
+
+In the present working directory extract the PiTrezor image with the following:
+```
+unzip pitrezor-raspberrypi4-64-1.12.1.0.zip
+```
+
+Insert the MicroSD into the USB to MicroSD Adpater and connect to PC or Laptop USB Port
+
+Open a terminal in the present working directory and use the following dd command to flash the image:
+
+```
+dd if=pitrezor-raspberrypi4-64-1.12.1.0.img of=/dev/sdX bs=4M conv=fsync status=progress
+```
+Where "sdX" is replaced by your drive letter (Type `lsblk` to locate specific drive letter) i.e. 
+
+```
+$ lsblk
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0    7:0    0   3.7G  0 loop /mnt/apt
+sda      8:0    0 931.5G  0 disk 
+├─sda1   8:1    0   512M  0 part /boot/efi
+├─sda2   8:2    0 930.1G  0 part /
+└─sda3   8:3    0   977M  0 part [SWAP]
+sdb      8:16   1  29.8G  0 disk 
+├─sdb1   8:17   1    48M  0 part 
+└─sdb2   8:18   1    40M  0 part 
+```
+
+
