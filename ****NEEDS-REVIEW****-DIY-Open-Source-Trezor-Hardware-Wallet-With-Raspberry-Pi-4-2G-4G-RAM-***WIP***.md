@@ -97,3 +97,5 @@ sdb      8:16   1  29.8G  0 disk
 ```
 In this case "sdb" is the actual MicroSD that is to be flashed
 
+*Be sure to only specify the disk and not the partition number if partitions are already present; dd will overwrite the partitions when writing the disk, but it will not overwrite the disk from a specified partition number
+
