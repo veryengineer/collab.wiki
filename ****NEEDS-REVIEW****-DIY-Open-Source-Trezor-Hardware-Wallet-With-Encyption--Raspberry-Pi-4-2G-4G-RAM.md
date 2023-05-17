@@ -26,7 +26,7 @@ In no event shall we, our affiliates, contributors, or agents be liable for any 
 
 By proceeding with the construction or use of a DIY hardware wallet, you affirm that you have read, understood, and agreed to this disclaimer. If you do not agree with any part of this disclaimer, you should not proceed with the DIY hardware wallet project. It is recommended to consult with professionals or use commercially available and well-reviewed hardware wallets for the secure management of your cryptocurrency assets.
 
-## Material Required:
+## Basic Material and Software Required:
 
 A Laptop or PC running Ubuntu/Debian Linux
 
@@ -45,20 +45,21 @@ The output should match this:
 
 *If for any reason the output does not match DO NOT USE THIS FILE
 
-    -[Rapsberry Pi 4 -4G of RAM](https://a.co/d/cIxPK49)
+## Hardware:
 
-    -[Samsung 32G MicroSDHC](https://a.co/d/ioHarIf)
+[Rapsberry Pi 4 -4G of RAM](https://a.co/d/cIxPK49)
 
-    [HDMI Screen with case](https://a.co/d/2X9tYrG)
+[Samsung 32G MicroSDHC](https://a.co/d/ioHarIf)
 
-    [USB C- USB A cable](https://a.co/d/gh7YUWm)*
+[HDMI Screen with case](https://a.co/d/2X9tYrG)
 
-    [Push Buttons](https://a.co/d/0y6FJlf)
+[USB C- USB A cable](https://a.co/d/gh7YUWm)*
 
-    [Female Jumper Wires](https://a.co/d/izcq1Gg)
+[Push Buttons](https://a.co/d/0y6FJlf)
 
-    [MicroSD to USB adapter](https://a.co/d/3HB4fop)
+[Female Jumper Wires](https://a.co/d/izcq1Gg)
 
-*It is important to choose a quality USB C - USB A cable per Raspberry Pi 4 documentation providing you don’t have a newer Mac which only supports USB-C.
+[MicroSD to USB adapter](https://a.co/d/3HB4fop)
 
-I have not connected and tested this through enough USB hubs to conclude whether they work on all platforms; it works through mine.
+
+*It is important to choose a quality USB C - USB A cable per Raspberry Pi 4 documentation
