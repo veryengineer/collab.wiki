@@ -72,7 +72,7 @@ You have now successfully installed and started Docker Engine.
 
 ## Creating the MicroSD Image
 
-### Create the empty Dockerfile with the following:
+Create the empty Dockerfile with the following:
 ```
 wget https://raw.githubusercontent.com/veryengineer/collab/main/rk3328/Dockerfile
 ```
@@ -83,6 +83,13 @@ sudo docker run --name myimage -d --rm myimager sleep infinity
 sudo docker cp myimage:/build/artifacts/rk3328-jammy-20230430.img.xz ./
 sudo docker stop myimage
 ```
+## Write the image to the MicroSD:
+
+You can write this image to MicroSD with the method of your choice utilizing third party software like [Etcher](https://etcher.balena.io/) or [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+
+If you prefer to use the CLI proceed with the following:
+
+
 
 
 
