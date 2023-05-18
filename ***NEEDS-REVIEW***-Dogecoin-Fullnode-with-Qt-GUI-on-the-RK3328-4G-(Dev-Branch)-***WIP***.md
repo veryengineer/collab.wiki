@@ -13,7 +13,7 @@ ROC-RK3328-CC 4G Single Board Computer: [Amazon](https://www.amazon.com/Libre-Co
 
 Samsung MicroSD Card with USB Adapter: [Amazon](https://www.amazon.com/SAMSUNG-Reader-microSDXC-MB-MD128KB-AM/dp/B09B1GNFNT/ref=sr_1_11?crid=3U8KKSWM4HUTG&keywords=Samsung+MicroSD+with+usb+adapter&qid=1684380806&sprefix=samsung+microsd+with+usb+adapter%2Caps%2C97&sr=8-11)
 
-Samsung USB3 HDD: [Amaon](https://www.amazon.com/SAMSUNG-Portable-SSD-500GB-MU-PC500R/dp/B0874Y1FZZ/ref=sr_1_11?crid=3Q3TQJ7DZXNKH&keywords=Samsung+250G+External+SSD&qid=1684380328&sprefix=samsung+250g+external+ssd%2Caps%2C70&sr=8-11)
+Samsung USB3 HDD: [Amazon](https://www.amazon.com/SAMSUNG-Portable-SSD-500GB-MU-PC500R/dp/B0874Y1FZZ/ref=sr_1_11?crid=3Q3TQJ7DZXNKH&keywords=Samsung+250G+External+SSD&qid=1684380328&sprefix=samsung+250g+external+ssd%2Caps%2C70&sr=8-11)
 
 RPi3 Case with Heatsinks and Fan: [Amazon](https://www.amazon.com/iUniker-Raspberry-Cooling-Heatsink-Removable/dp/B079M96KWZ/ref=sr_1_19?crid=2ISK251IUCIY2&keywords=rpi+3+case+with+fan&qid=1684380509&sprefix=RPI3+case%2Caps%2C92&sr=8-19)
 
@@ -69,4 +69,8 @@ sudo docker run hello-world
 This command downloads a test image and runs it in a container. When the container runs, it prints a confirmation message and exits.
 
 You have now successfully installed and started Docker Engine.
+
+## Creating the MicroSD Image:
+
+
 
