@@ -103,7 +103,19 @@ sudo dd if=jammy-20230430.img of=/dev/sdX bs=4M conv=sync
 
 ## Installing Dogecoin Core with Qt to external USB drive:
 
+Attach external USB drive to USB3 port
 
+Mount the USB drive with:
+```
+sudo mount /dev/sda filesystem
+```
+
+Change the present working directory to filesystem with:
+```
+cd filesystem
+```
+
+Clone the Dogecoin Core 1.14.7 development branch with :
 
 
 
