@@ -89,6 +89,17 @@ You can write this image to MicroSD with the method of your choice utilizing thi
 
 If you prefer to use the CLI proceed with the following:
 
+Extract the Image with:
+```
+xz -d jammy-20230430.img.xz
+```
+
+Write the Image to MicroSD with the following replacing the "X" in "sdX" with your own respective drive letter:
+```
+sudo dd if=jammy-20230430.img of=/dev/sdX bs=4M conv=sync
+```
+
+
 
 
 
