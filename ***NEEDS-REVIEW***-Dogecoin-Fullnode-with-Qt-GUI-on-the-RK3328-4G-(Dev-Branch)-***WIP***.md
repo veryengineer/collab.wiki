@@ -5,7 +5,7 @@
 Materials needed:
 
 
-PC or Laptop running Ubuntu/Debian
+PC or Laptop running Ubuntu
 
 (I chose quality Samsung storage devices for this instruction set and Amazon as the supplier- cheaper alternatives may exist with varying performance).
 
