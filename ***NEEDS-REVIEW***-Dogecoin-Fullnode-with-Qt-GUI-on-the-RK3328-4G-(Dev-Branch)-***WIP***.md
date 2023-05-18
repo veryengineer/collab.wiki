@@ -99,6 +99,8 @@ Write the Image to MicroSD with the following replacing the "X" in "sdX" with yo
 sudo dd if=jammy-20230430.img of=/dev/sdX bs=4M conv=sync
 ```
 
+Installing Dogecoin Core with Qt to external USB drive:
+
 
 
 
