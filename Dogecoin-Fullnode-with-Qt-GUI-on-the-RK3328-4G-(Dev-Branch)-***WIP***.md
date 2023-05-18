@@ -87,7 +87,8 @@ sudo docker stop myimage
 
 You can write this image to MicroSD with the method of your choice utilizing third party software like [Etcher](https://etcher.balena.io/) or [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
 
-If you prefer to use the CLI proceed with the following:
+
+If you prefer to use the CLI instead proceed with the following:
 
 Extract the Image with:
 ```
