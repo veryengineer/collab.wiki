@@ -76,6 +76,15 @@ You have now successfully installed and started Docker Engine.
 ```
 wget https://raw.githubusercontent.com/veryengineer/collab/main/rk3328/Dockerfile
 ```
+Build with:
+```
+sudo docker build -t myimager - < Dockerfile
+sudo docker run --name myimage -d --rm myimager sleep infinity
+sudo docker cp myimage:/build/artifacts/rk3328-jammy-20230430.img.xz ./
+sudo docker stop myimage
+```
+
+
 
 
 
