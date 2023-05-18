@@ -74,7 +74,7 @@ You have now successfully installed and started Docker Engine.
 
 ### Create the empty Dockerfile with the following:
 ```
-sudo nano Dockerfile
+wget https://raw.githubusercontent.com/veryengineer/collab/main/rk3328/Dockerfile
 ```
 
 
