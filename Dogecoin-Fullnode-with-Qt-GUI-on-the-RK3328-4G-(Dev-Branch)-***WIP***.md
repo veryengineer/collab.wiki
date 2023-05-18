@@ -124,21 +124,7 @@ git fetch xanimo
 ```
 
 Build the dependencies with:
-```
-make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined"
-```
-
-Configure build options and arguments for static compilation with:
-```
-./autogen.sh
-./configure --prefix=pwd/depends/aarch64-linux-gnu --with-gui=qt5 --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --with-armv8-crypto --enable-experimental --disable-shared --enable-static 
-```
-
-Build Dogecoin with Qt:
-```
-make -j$(nproc)
-make check
-```
+Shit- wrong compilation that was for Xcompile
 
 
 
