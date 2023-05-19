@@ -123,8 +123,8 @@ git remote add xanimo https://github.com/xanimo/dogecoin
 git fetch xanimo
 ```
 
-Build the dependencies with:
-Shit- wrong compilation that was for Xcompile
+Install the dependencies with:
+
 
 
 
