@@ -93,12 +93,12 @@ If you prefer to use the CLI instead proceed with the following:
 
 Extract the Image with:
 ```
-xz -d jammy-20230430.img.xz
+xz -d rk3328-jammy-20230430.img.xz
 ```
 
 Write the Image to MicroSD with the following replacing the "X" in "sdX" with your own respective drive letter:
 ```
-sudo dd if=jammy-20230430.img of=/dev/sdX bs=4M conv=sync
+sudo dd if=rk3328-jammy-20230430.img of=/dev/sdX bs=4M conv=sync
 ```
 
 ## Installing Dogecoin Core with Qt to external USB drive:
