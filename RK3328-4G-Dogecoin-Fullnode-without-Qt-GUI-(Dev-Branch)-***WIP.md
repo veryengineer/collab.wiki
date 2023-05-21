@@ -1,4 +1,4 @@
-# Dogecoin Fullnode with Qt GUI on the RK3328 4G (Dev Branch)
+# Dogecoin Fullnode without Qt GUI on the RK3328 4G (Dev Branch)
 
 ![image](https://github.com/veryengineer/collab/assets/119521071/af10599e-1969-41ec-9bce-bc4034b61abe)
 
