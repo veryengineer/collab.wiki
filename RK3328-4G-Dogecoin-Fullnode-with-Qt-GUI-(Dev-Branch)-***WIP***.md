@@ -6,7 +6,7 @@
 Materials needed:
 
 
-PC or Laptop running Ubuntu
+PC or Laptop running Ubuntu 20
 
 (I chose quality Samsung storage devices for this instruction set and Amazon as the supplier- cheaper alternatives may exist with varying performance).
 
@@ -101,31 +101,85 @@ Write the Image to MicroSD with the following replacing the "X" in "sdX" with yo
 sudo dd if=rk3328-jammy-20230430.img of=/dev/sdX bs=4M conv=sync
 ```
 
-## Installing Dogecoin Core with Qt to external USB drive:
+# Cross Compile Dogecoin Core static for aarch64 without Qt gui
 
-Attach external USB drive to USB3 port
-
-Mount the USB drive with:
-```
-sudo mount /dev/sda filesystem
-```
-
-Change the present working directory to filesystem with:
-```
-cd filesystem
-```
-
-Clone the Dogecoin Core repository and switch to 1.14.7 development branch with:
+Clone Dogecoin repository with:
 ```
 git clone https://github.com/dogecoin/dogecoin.git
+```
+Change directories into dogecoin:
+```
 cd dogecoin
-git remote add xanimo https://github.com/xanimo/dogecoin
+```
+Add KBluezr's Development Branch:
+```
+git clone https://github.com/dogecoin/dogecoin.git
+```
+Fetch the contents:
+```
 git fetch xanimo
 ```
+Checkout the branch with:
+```
+git checkout -b 1.14.7-dev-qt
+```
+Install basic build dependencies with:
+```
+sudo apt-get install autoconf automake make binutils ca-certificates curl faketime git-core libtool pkg-config bison python qemu-user
+```
+Build Dogecoin Core dependencies with:
+```
+make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined"
+```
+Setup Build and configure dependencies:
+```
+./autogen.sh
+./configure --prefix=`pwd`/depends/aarch64-linux-gnu --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --with-armv8-crypto --enable-experimental --disable-shared --enable-static 
+```
+Build the software:
+```
+make -j$(nproc)
+```
+Run the qemu test script:
+```
+qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
+```
 
-Install the dependencies with:
+Attach external USB drive to USB port
 
+Mount the USB drive with the drive letter found with lsblk:
+```
+sudo mount /dev/sdX /mnt
+```
+Move the dogecoin directory to USB drive:
+```
+sudo mv dogecoin /mnt
+```
+Unmount the USB drive with:
+```
+sudo umount /mnt
+```
 
+Unplug the USB drive and attach to USB3 port on the RK3328
+
+Create a directory to mount the USB drive:
+```
+mkdir filesystem
+```
+Mount the drive to the new directory:
+```
+sudo mount /dev/sda1 filesystem
+``` 
+Change the present working directory to filesystem with:
+```
+cd filesystem/dogecoin/src
+```
+Launch Dogecoin with:
+```
+./dogecoind -daemon
+```
+
+Allow up to 24 hours for the entire Blockchain to download.
 
 
 
