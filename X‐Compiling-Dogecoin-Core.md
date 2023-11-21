@@ -1,4 +1,23 @@
-# Bulding Host x86_64-pc-linux-gnu
+- aarch64-linux
+          - aarch64-linux-experimental
+          - aarch64-linux-sha512-experimental
+          - armhf-linux
+          - i686-linux
+          - i686-win
+          - x86_64-linux-dbg
+          - x86_64-linux-nowallet
+          - x86_64-macos
+          - x86_64-win
+          - x86_64-win-experimental
+          - x86_64-linux-experimental
+
+
+
+
+
+
+
+# Bulding Host x86_64-pc-linux-gnu (Linux)
 
 ### _This assumes you have already forked and locally built Dogcoin Core_
 
@@ -116,7 +135,7 @@ If all went well you should have something like the following:
 
 
 
-# Building Host X86_64-w64mingw32-gcc
+# Building Host X86_64-w64mingw32-gcc (Windows)
 
 ### _This assumes you have already forked and locally built Dogcoin Core_
 
