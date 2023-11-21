@@ -70,8 +70,16 @@ apt update
 apt update --allow-releaseinfo-change
 ```
 
+Optional Kali Package Configuration:
+
 ```
-apt dist-upgrade
+echo 'deb http://kali.download/kali kali-rolling main non-free contrib'  > /etc/apt/sources.list
+wget https://archive.kali.org/archive-key.asc -O /etc/apt/trusted.gpg.d/kali-archive-keyring.asc
+
+```
+```
+apt update
+apt upgrade
 ```
 
 Install minimal X11 core:
