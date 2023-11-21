@@ -28,7 +28,7 @@ Select an image template (I’m using Debian 11):
 ![image](https://user-images.githubusercontent.com/119521071/216610413-af139b3e-4df1-4f4e-9143-fa728d818362.png)
 
 
-Give the container at least 80 gigabytes of disk space:
+Give the container at least 250 gigabytes of disk space:
 
 ![image](https://user-images.githubusercontent.com/119521071/216610470-fd30cfaa-c24f-4ad0-9803-03623a59d34c.png)
 
@@ -36,7 +36,7 @@ Give the container a minimum of 2 CPU cores:
 
 ![image](https://user-images.githubusercontent.com/119521071/216610560-5e11a438-ca83-4219-8b74-ed903cfa9ca7.png)
 
-Give the container a minimum of 2 gigabytes of RAM and a 1 gigabyte SWAP file:
+Give the container a minimum of 2 gigabytes of RAM and a 2 gigabyte SWAP file:
 
 ![image](https://user-images.githubusercontent.com/119521071/216610626-c4c665f3-a067-43d8-af02-9f3e3ed672ae.png)
 
