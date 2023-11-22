@@ -2,7 +2,6 @@
           - aarch64-linux-experimental
           - aarch64-linux-sha512-experimental
           - armhf-linux
-          - i686-linux
           - i686-win
           - x86_64-linux-dbg
           - x86_64-linux-nowallet
@@ -11,7 +10,47 @@
           - x86_64-win-experimental
           - x86_64-linux-experimental
 
+```
+lsb_release -a
+```
+Distributor ID: Ubuntu
+Description:    Ubuntu 20.04.5 LTS
+Release:        20.04
+Codename:       focal
+```
+uname -mrs
+```
+Linux 5.4.0-167-generic x86_64
+```
+ldd --version
+```
+ldd (Ubuntu GLIBC 2.31-0ubuntu9.9) 2.31
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Written by Roland McGrath and Ulrich Drepper.
 
+
+
+## Host: i686-pc-linux-gnu
+### With Qt Gui and wallet/ static 
+
+
+
+
+```
+sudo apt-get install autoconf automake make binutils ca-certificates curl faketime git-core libtool pkg-config python bison
+sudo apt install g++-multilib bc python3-zmq
+
+git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
+cd dogecoin
+make -j$(nproc) -C depends HOST=i686-pc-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined"
+./autogen.sh
+./configure --prefix=`pwd`/depends/i686-pc-linux-gnu --with-gui=qt5 --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-zmq
+make -j$(nproc) check
+```
+![image](https://github.com/veryengineer/collab/assets/119521071/718e1385-23ab-4934-a017-119c49f24ba6)
+![image](https://github.com/veryengineer/collab/assets/119521071/a3e72f61-1e9c-4d71-bacc-b9dae7f39ab1)
 
 
 
