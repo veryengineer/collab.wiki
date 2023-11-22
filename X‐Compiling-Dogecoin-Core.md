@@ -1,4 +1,3 @@
-- aarch64-linux
 
           - i686-win
           - x86_64-linux-dbg
@@ -163,10 +162,22 @@ make -j$(nproc)
 ```
 qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/631fe95e-ba0e-4fce-8b0a-fefc6983f326)
+
+############################
+I gotta keep running the gauntlet here but I'll come back to aarch64 with Qt
+############################
+
+
+## Name: aarch64-linux
+### Host: aarch64-linux-gnu
+#### With wallet- NO Qt Gui/ static 
 
 
 
-# Bulding Host x86_64-pc-linux-gnu (Linux)
+
+
+## Bulding Host x86_64-pc-linux-gnu (Linux)
 
 ### _This assumes you have already forked and locally built Dogcoin Core_
 
