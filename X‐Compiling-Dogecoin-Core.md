@@ -93,6 +93,7 @@ make -j$(nproc)
 ```
 qemu-arm -E LD_LIBRARY_PATH=/usr/arm-linux-gnueabihf/lib/ /usr/arm-linux-gnueabihf/lib/ld-linux-armhf.so.3 src/test/test_dogecoin
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/4e637f7e-3d33-4e8e-8580-e15972161c0a)
 
 
 
