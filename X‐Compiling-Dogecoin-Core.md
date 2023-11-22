@@ -94,6 +94,31 @@ qemu-arm -E LD_LIBRARY_PATH=/usr/arm-linux-gnueabihf/lib/ /usr/arm-linux-gnueabi
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/4e637f7e-3d33-4e8e-8580-e15972161c0a)
 
+## Host: aarch64-linux-gnu
+### With wallet- NO Qt Gui/ static 
+
+```
+make distclean
+sudo rm -rf depends/built depends/work depends/sources
+```
+```
+make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined" 
+```
+```
+./autogen.sh
+```
+```
+./configure --prefix=`pwd`/depends/aarch64-linux-gnu --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-experimental --with-armv8-crypto --enable-zmq
+```
+```
+make -j$(nproc)
+```
+```
+qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
+```
+![image](https://github.com/veryengineer/collab/assets/119521071/78c0a117-95d5-409c-ae4e-ff9f97bf001a)
+
+
 
 
 
