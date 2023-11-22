@@ -89,6 +89,8 @@ make -j$(nproc) -C depends HOST=arm-linux-gnueabihf LIBTOOL_APP_LDFLAGS="$LIBTOO
 ./configure --prefix=`pwd`/depends/arm-linux-gnueabihf --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static
 make -j$(nproc)
 ```
+
+### Test with following script:
 ```
 qemu-arm -E LD_LIBRARY_PATH=/usr/arm-linux-gnueabihf/lib/ /usr/arm-linux-gnueabihf/lib/ld-linux-armhf.so.3 src/test/test_dogecoin
 ```
@@ -115,6 +117,8 @@ make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_
 ```
 make -j$(nproc)
 ```
+
+### Test with following script:
 ```
 qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
 ```
@@ -134,6 +138,8 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ```
 make -j$(nproc)
 ```
+
+### Test with following script:
 ```
 qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
 ```
