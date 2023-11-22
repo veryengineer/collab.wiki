@@ -1,7 +1,6 @@
 - aarch64-linux
           - aarch64-linux-experimental
           - aarch64-linux-sha512-experimental
-          - armhf-linux
           - i686-win
           - x86_64-linux-dbg
           - x86_64-linux-nowallet
