@@ -70,8 +70,6 @@ sudo apt upgrade
 make distclean
 ```
 
-
-
 Run autogen: (Dependencies are installed from packages above when compiling native)
 
 ```
@@ -81,7 +79,7 @@ Run autogen: (Dependencies are installed from packages above when compiling nati
 Run configure with options:
 
 ```
-./configure --without-gui --without-gui-tests
+./configure --with-gui=qt5 --enable-glibc-back-compat --disable-wallet LDFLAGS=-static-libstdc++
 ```
 
 Make and Check:
@@ -89,17 +87,10 @@ Make and Check:
 ```
 make -j$(nproc) check
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/96f31edf-f87d-420c-a169-2914bb6f5f10)
+![image](https://github.com/veryengineer/collab/assets/119521071/4a721bfa-bc91-40c5-842a-9c035216d06f)
 
-Check it:
-
-```
-make check
-```
-
-If all went well you should see this:
-
-![image](https://user-images.githubusercontent.com/119521071/217133718-753aac35-957f-4e14-a1c1-20eb9bf8864c.png)
-
+**No rpc tests to run. Wallet, utils, and bitcoind must all be enabled
 
 
 Install python curl and compiler:
@@ -150,4 +141,3 @@ As long as the regression tests passed True then your local build environment fo
 
 
 
-![image](https://github.com/veryengineer/collab/assets/119521071/96f31edf-f87d-420c-a169-2914bb6f5f10)
