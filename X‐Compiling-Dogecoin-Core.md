@@ -74,6 +74,29 @@ qa/pull-tester/rpc-tests.py
 qa/pull-tester/rpc-tests.py -extended
 ```
 
+## Host: arm-linux-gnueabihf
+### With wallet- NO Qt Gui/ static 
+
+```
+make distclean
+sudo rm -rf depends/built depends/work depends/sources
+```
+```
+sudo apt install g++-arm-linux-gnueabihf qemu-user-static qemu-user
+```
+```
+make -j$(nproc) -C depends HOST=arm-linux-gnueabihf LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined" 
+./autogen.sh
+./configure --prefix=`pwd`/depends/arm-linux-gnueabihf --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static
+make -j$(nproc)
+```
+```
+qemu-arm -E LD_LIBRARY_PATH=/usr/arm-linux-gnueabihf/lib/ /usr/arm-linux-gnueabihf/lib/ld-linux-armhf.so.3 src/test/test_dogecoin
+```
+
+
+
+
 
 
 # Bulding Host x86_64-pc-linux-gnu (Linux)
