@@ -31,8 +31,8 @@ Written by Roland McGrath and Ulrich Drepper.
 
 
 
-## Host: i686-pc-linux-gnu
-### With Qt Gui and wallet/ static 
+### Host: i686-pc-linux-gnu
+#### With Qt Gui and wallet/ static 
 
 
 
@@ -51,7 +51,7 @@ make -j$(nproc) check
 ![image](https://github.com/veryengineer/collab/assets/119521071/718e1385-23ab-4934-a017-119c49f24ba6)
 ![image](https://github.com/veryengineer/collab/assets/119521071/a3e72f61-1e9c-4d71-bacc-b9dae7f39ab1)
 
-## Regression test: 
+### Regression test: 
 
 ```
 sudo apt-get install -y python3-pip
@@ -73,8 +73,8 @@ qa/pull-tester/rpc-tests.py
 qa/pull-tester/rpc-tests.py -extended
 ```
 
-## Host: arm-linux-gnueabihf
-### With wallet- NO Qt Gui/ static 
+### Host: arm-linux-gnueabihf
+#### With wallet- NO Qt Gui/ static 
 
 ```
 make distclean
@@ -94,8 +94,10 @@ qemu-arm -E LD_LIBRARY_PATH=/usr/arm-linux-gnueabihf/lib/ /usr/arm-linux-gnueabi
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/4e637f7e-3d33-4e8e-8580-e15972161c0a)
 
-## Host: aarch64-linux-gnu
-### With wallet- NO Qt Gui/ static 
+
+## Name: aarch64-linux-experimental
+### Host: aarch64-linux-gnu
+#### With wallet- NO Qt Gui/ static 
 
 ```
 make distclean
@@ -118,6 +120,25 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/78c0a117-95d5-409c-ae4e-ff9f97bf001a)
 
+
+## Name: aarch64-linux-sha512-experimental
+### Host: aarch64-linux-gnu
+#### With wallet- NO Qt Gui/ static 
+
+(Dependencies are static from previous build)
+
+```
+./autogen.sh
+./configure --prefix=`pwd`/depends/aarch64-linux-gnu --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-experimental --with-armv82-crypto --enable-zmq
+```
+```
+make -j$(nproc)
+```
+```
+qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
+```
+
+![image](https://github.com/veryengineer/collab/assets/119521071/890c56ae-c987-4cd1-bea3-9a7edec35f3c)
 
 
 
