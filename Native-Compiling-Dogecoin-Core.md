@@ -155,9 +155,6 @@ qa/pull-tester/rpc-tests.py --coverage
 
 
 
-As long as the regression tests passed True then your local build environment for Dogecoin Core is Ready to go.
-
-![image](https://user-images.githubusercontent.com/119521071/217140186-e5da361a-3d86-4f8a-96b3-d390939b28e5.png)
 
 #
 
