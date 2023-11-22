@@ -145,6 +145,12 @@ qa/pull-tester/rpc-tests.py
 ```
 qa/pull-tester/rpc-tests.py -extended
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/f428fa17-05e9-462d-847e-c55e5da404fd)
+
+```
+qa/pull-tester/rpc-tests.py --coverage
+```
+![image](https://github.com/veryengineer/collab/assets/119521071/8d7f66be-cc95-4768-ac6d-9a3f4fcf8bfa)
 
 
 
