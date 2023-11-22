@@ -60,10 +60,7 @@ sudo apt upgrade
 ### Name: x86_64-linux-nowallet
 ### Host: x86_64-unknown-linux-gnu
 
-```
-sudo apt install python3 ` this may not be necessary I have to look- it's necessary I mean but it may be redundant `
-```
-        
+
 
 ### Build (without sudo):
 #
@@ -74,7 +71,7 @@ sudo apt install python3 ` this may not be necessary I have to look- it's necess
 make distclean
 ```
 
-Run autogen: (Dependencies are installed from packages above when compiling native)
+Run autogen: (*Dependencies are installed from packages above when compiling native;)
 
 ```
 ./autogen.sh
@@ -97,8 +94,23 @@ make -j$(nproc) check
 **No rpc tests to run. Wallet, utils, and bitcoind must all be enabled
 
 
+
 ### Name: x86_64-linux
 ### Host: x86_64-unknown-linux-gnu
+
+
+![image](https://github.com/veryengineer/collab/assets/119521071/54b681f6-a47f-44b2-b133-638074d1426b)
+![image](https://github.com/veryengineer/collab/assets/119521071/9cd707ae-d0e0-43cc-b693-4cbee7efbe50)
+
+**No rpc tests to run. Wallet, utils, and bitcoind must all be enabled
+
+
+
+
+### Name: x86_64-linux-dbg
+### Host: x86_64-unknown-linux-gnu
+
+
 
 
 Install python curl and compiler:
