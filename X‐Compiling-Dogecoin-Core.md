@@ -52,6 +52,12 @@ make -j$(nproc) check
 ![image](https://github.com/veryengineer/collab/assets/119521071/718e1385-23ab-4934-a017-119c49f24ba6)
 ![image](https://github.com/veryengineer/collab/assets/119521071/a3e72f61-1e9c-4d71-bacc-b9dae7f39ab1)
 
+## Regression test: 
+
+```
+sudo apt-get install -y curl gcc python3-pip python3-setuptools python3-zmq
+```
+```
 
 
 
