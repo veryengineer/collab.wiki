@@ -55,10 +55,24 @@ make -j$(nproc) check
 ## Regression test: 
 
 ```
-sudo apt-get install -y curl gcc python3-pip python3-setuptools python3-zmq
-```
+sudo apt-get install -y python3-pip
 ```
 
+Install regression testing dependencies from script:
+```
+./qa/pull-tester/install-deps.sh
+```
+```
+./qa/pull-tester/install-deps.sh -extended
+```
+
+Now run the regression test with:
+```
+qa/pull-tester/rpc-tests.py
+```
+```
+qa/pull-tester/rpc-tests.py -extended
+```
 
 
 
