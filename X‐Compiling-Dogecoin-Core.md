@@ -1,6 +1,5 @@
 - aarch64-linux
 
-          - aarch64-linux-sha512-experimental
           - i686-win
           - x86_64-linux-dbg
           - x86_64-linux-nowallet
