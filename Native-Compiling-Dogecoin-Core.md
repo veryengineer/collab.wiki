@@ -2,6 +2,145 @@
 
 
 
+#
+### Clone Dogecoin Core
+
+#### From the terminal in the /home directory:
+
+```
+git clone https://github.com/dogecoin/dogecoin.git
+```
+
+#### Change working directory to dogecoin:
+
+```
+cd dogecoin
+```
+
+
+### Install build tools and dependencies:
+
+```
+sudo apt install build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-system-dev libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev libboost-test-dev libboost-thread-dev autoconf binutils-gold ca-certificates curl faketime git-core libtool pkg-config python bison
+```
+
+Install optional tools:
+
+Qt (required for dogecoin-qt GUI)
+
+```
+sudo apt-get install libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev
+```
+
+BerkeleyDB (version 5.3)
+
+```
+sudo apt install libdb5.3++-dev libdb5.3++ libdb5.3-dev
+```
+
+ZMQ (provides ZMQ API 4.x)
+
+```
+sudo apt-get install libzmq3-dev
+```
+
+Miniupnpc
+
+```
+sudo apt-get install libminiupnpc-dev
+```
+
+Update your system:
+
+```
+sudo apt update
+sudo apt upgrade
+```
+
+### Name: x86_64-linux-nowallet
+### Host: x86_64-unknown-linux-gnu
+        
+
+### Build (without sudo):
+#
+
+#### Clean build cache:
+
+```
+make distclean
+```
+
+
+
+Run autogen: (Dependencies are installed from packages above when compiling native)
+
+```
+./autogen.sh
+```
+
+Run configure with options:
+
+```
+./configure --without-gui --without-gui-tests
+```
+
+Make and Check:
+
+```
+make -j$(nproc) check
+```
+
+Check it:
+
+```
+make check
+```
+
+If all went well you should see this:
+
+![image](https://user-images.githubusercontent.com/119521071/217133718-753aac35-957f-4e14-a1c1-20eb9bf8864c.png)
+
+
+
+Install python curl and compiler:
+
+```
+sudo apt-get install -y curl gcc python3-pip python3-setuptools python3-zmq
+```
+
+Install regression testing dependencies from script:
+
+```
+./qa/pull-tester/install-deps.sh
+```
+
+```
+./qa/pull-tester/install-deps.sh -extended
+```
+
+Now run the regression test with:
+
+```
+qa/pull-tester/rpc-tests.py
+```
+
+```
+qa/pull-tester/rpc-tests.py -extended
+```
+
+As long as the regression tests passed True then your local build environment for Dogecoin Core is Ready to go.
+
+![image](https://user-images.githubusercontent.com/119521071/217140186-e5da361a-3d86-4f8a-96b3-d390939b28e5.png)
+
+#
+
+# _Very nice work and Much well done!_
+
+# _Let's build Doge together...  and have Such fun!_
+
+
+
+
 
 
 
