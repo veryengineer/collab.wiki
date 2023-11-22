@@ -95,25 +95,31 @@ make -j$(nproc) check
 
 
 
-### Name: x86_64-linux
-### Host: x86_64-unknown-linux-gnu
-
-
-![image](https://github.com/veryengineer/collab/assets/119521071/54b681f6-a47f-44b2-b133-638074d1426b)
-![image](https://github.com/veryengineer/collab/assets/119521071/9cd707ae-d0e0-43cc-b693-4cbee7efbe50)
-
-**No rpc tests to run. Wallet, utils, and bitcoind must all be enabled
-
-
-
 
 ### Name: x86_64-linux-dbg
 ### Host: x86_64-unknown-linux-gnu
 
 
+```
+./autogen.sh
+```
+
+Run configure with options:
+
+```
+./configure --with-gui=qt5 --enable-zmq --enable-glibc-back-compat CPPFLAGS=-DDEBUG_LOCKORDER
+```
+
+Make and Check:
+
+```
+make -j$(nproc) check
+```
+![image](https://github.com/veryengineer/collab/assets/119521071/e1a48610-9977-43c3-86a9-e53ed46a105b)
+![image](https://github.com/veryengineer/collab/assets/119521071/270397e9-687b-4f0d-9918-9b0b61a61656)
 
 
-Install python curl and compiler:
+Install packages for regression testing:
 
 ```
 sudo apt-get install -y curl gcc python3-pip python3-setuptools python3-zmq
@@ -134,14 +140,11 @@ Now run the regression test with:
 ```
 qa/pull-tester/rpc-tests.py
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/ea9e0cc5-6ab8-41dd-9844-1625f9fea7c4)
 
 ```
 qa/pull-tester/rpc-tests.py -extended
 ```
-
-
-### Name: x86_64-linux-dbg
-### Host: x86_64-unknown-linux-gnu
 
 
 
