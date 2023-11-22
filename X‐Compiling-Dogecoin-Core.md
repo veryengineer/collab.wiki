@@ -145,8 +145,24 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 ![image](https://github.com/veryengineer/collab/assets/119521071/890c56ae-c987-4cd1-bea3-9a7edec35f3c)
 
+## Name: aarch64-linux
+### Host: aarch64-linux-gnu
+#### With wallet- NO Qt Gui/ static 
 
 
+
+```
+./configure --prefix=`pwd`/depends/aarch64-linux-gnu --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-experimental  --enable-zmq
+```
+```
+make -j$(nproc)
+```
+
+
+### Test with following script:
+```
+qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
+```
 
 
 
