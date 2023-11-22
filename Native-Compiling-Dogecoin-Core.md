@@ -59,6 +59,10 @@ sudo apt upgrade
 
 ### Name: x86_64-linux-nowallet
 ### Host: x86_64-unknown-linux-gnu
+
+```
+sudo apt install python3
+```
         
 
 ### Build (without sudo):
@@ -93,6 +97,10 @@ make -j$(nproc) check
 **No rpc tests to run. Wallet, utils, and bitcoind must all be enabled
 
 
+### Name: x86_64-linux
+### Host: x86_64-unknown-linux-gnu
+
+
 Install python curl and compiler:
 
 ```
@@ -118,6 +126,13 @@ qa/pull-tester/rpc-tests.py
 ```
 qa/pull-tester/rpc-tests.py -extended
 ```
+
+
+### Name: x86_64-linux-dbg
+### Host: x86_64-unknown-linux-gnu
+
+
+
 
 As long as the regression tests passed True then your local build environment for Dogecoin Core is Ready to go.
 
