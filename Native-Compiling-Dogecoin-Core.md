@@ -61,7 +61,7 @@ sudo apt upgrade
 ### Host: x86_64-unknown-linux-gnu
 
 ```
-sudo apt install python3
+sudo apt install python3 ` this may not be necessary I have to look- it's necessary I mean but it may be redundant `
 ```
         
 
