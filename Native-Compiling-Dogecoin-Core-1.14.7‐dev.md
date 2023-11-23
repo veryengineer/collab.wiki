@@ -176,6 +176,15 @@ Make and Check:
 ```
 make -j$(nproc) check (currently this requires compiling NASM and IPSec from source for AVX2)
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/c83e687a-f174-45ad-9e5b-7ba96d40f4e7)
+![image](https://github.com/veryengineer/collab/assets/119521071/49bfcff4-a12b-4ecc-9d91-5de489a1c5d2)
+![image](https://github.com/veryengineer/collab/assets/119521071/6ca50465-fb8f-4458-b984-1d312ead86d1)
+
+Now run the regression test with:
+
+```
+qa/pull-tester/rpc-tests.py
+```
 
 
 
