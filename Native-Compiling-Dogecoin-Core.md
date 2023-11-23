@@ -156,22 +156,25 @@ qa/pull-tester/rpc-tests.py --coverage
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/8d7f66be-cc95-4768-ac6d-9a3f4fcf8bfa)
 
+
+### Name: x86_64-linux-experimental
+### Host: x86_64-linux-gnu
 ```
 make distclean
+sudo rm -rf depends/built depends/work depends/sources
 ```
 ```
 ./autogen.sh
+make -j$(nproc) -C depends # (without AVX2 for now)
 ```
 Run configure with options:
-
 ```
-./configure --enable-experimental --enable-scrypt-sse2 --with-intel-avx2 --with-gui=qt5 --enable-zmq --enable-glibc-back-compat --enable-reduce-exports
+./configure --prefix=`pwd`/depends/x86_64-linux-gnu --enable-experimental --enable-scrypt-sse2 --enable-reduce-exports LDFLAGS="-static-libstdc++" # (without AVX2 for now)
 ```
-
 Make and Check:
 
 ```
-make -j$(nproc) check
+make -j$(nproc) check (currently this requires compiling NASM and IPSec from source for AVX2)
 ```
 
 
