@@ -1,8 +1,34 @@
-
-
-
+## Machine: Ubuntu Focal x64 VM
+```
+lsb_release -a
+```
+Distributor ID: Ubuntu
+Description:    Ubuntu 20.04.5 LTS
+Release:        20.04
+Codename:       focal
+```
+uname -mrs
+```
+Linux 5.4.0-167-generic x86_64
+```
+ldd --version
+```
+ldd (Ubuntu GLIBC 2.31-0ubuntu9.9) 2.31
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Written by Roland McGrath and Ulrich Drepper.
 
 #
+
+## These packages are necessary for everything: 
+
+```
+sudo apt-get install autoconf automake make binutils ca-certificates curl faketime git-core libtool pkg-config python bison
+sudo apt install g++-multilib bc python3-zmq
+```
+#
+
 ### Clone Dogecoin Core
 
 #### From the terminal in the /home directory:
@@ -56,13 +82,15 @@ Update your system:
 sudo apt update
 sudo apt upgrade
 ```
+#
+
 
 ### Name: x86_64-linux-nowallet
 ### Host: x86_64-unknown-linux-gnu
 
 
 
-### Build (without sudo):
+### Build (without sudo and as non-root):
 #
 
 #### Clean build cache:
@@ -155,18 +183,25 @@ qa/pull-tester/rpc-tests.py -extended
 qa/pull-tester/rpc-tests.py --coverage
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/8d7f66be-cc95-4768-ac6d-9a3f4fcf8bfa)
-
+#
 
 ### Name: x86_64-linux-experimental
 ### Host: x86_64-linux-gnu
 ```
 make distclean
+```
+
+Remove previous sources: 
+```
 sudo rm -rf depends/built depends/work depends/sources
 ```
 ```
-./autogen.sh
 make -j$(nproc) -C depends # (without AVX2 for now)
 ```
+```
+./autogen.sh
+```
+
 Run configure with options:
 ```
 ./configure --prefix=`pwd`/depends/x86_64-linux-gnu --enable-experimental --enable-scrypt-sse2 --enable-reduce-exports LDFLAGS="-static-libstdc++" # (without AVX2 for now)
