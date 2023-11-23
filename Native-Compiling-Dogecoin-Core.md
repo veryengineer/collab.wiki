@@ -197,7 +197,7 @@ Remove previous sources:
 sudo rm -rf depends/built depends/work depends/sources
 ```
 ```
-make -j$(nproc) -C depends # (without AVX2 for now)
+make -j$(nproc) -C depends   ## (without AVX2 for now)
 ```
 ```
 ./autogen.sh
@@ -205,12 +205,12 @@ make -j$(nproc) -C depends # (without AVX2 for now)
 
 Run configure with options:
 ```
-./configure --prefix=`pwd`/depends/x86_64-linux-gnu --enable-experimental --enable-scrypt-sse2 --enable-reduce-exports LDFLAGS="-static-libstdc++" # (without AVX2 for now)
+./configure --prefix=`pwd`/depends/x86_64-linux-gnu --enable-experimental --enable-scrypt-sse2 --enable-reduce-exports LDFLAGS="-static-libstdc++"   ## (without AVX2 for now)
 ```
 Make and Check:
 
 ```
-make -j$(nproc) check (currently this requires compiling NASM and IPSec from source for AVX2)
+make -j$(nproc) check  ## (currently this requires compiling NASM and IPSec from source for AVX2)
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/c83e687a-f174-45ad-9e5b-7ba96d40f4e7)
 ![image](https://github.com/veryengineer/collab/assets/119521071/49bfcff4-a12b-4ecc-9d91-5de489a1c5d2)
@@ -226,6 +226,88 @@ qa/pull-tester/rpc-tests.py
 ```
 qa/pull-tester/rpc-tests.py --coverage
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/e533f007-9486-45ab-8172-63636a590ef1)
+
+##
+......
+getchaintips.py:
+Initializing test directory /tmp/testjfm0j5d2/504
+JSONRPC error: 'generate' RPC took longer than 30.000000 seconds. Consider using larger timeout for calls that take longer to return.
+Stopping nodes
+WARN: Unable to stop node: CannotSendRequest('Request-sent')
+
+stderr:
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/test_framework.py", line 145, in main
+    self.run_test()
+  File "/home/guerilla/dogecoin/qa/rpc-tests/getchaintips.py", line 30, in run_test
+    self.nodes[0].generate(10)
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/coverage.py", line 49, in __call__
+    return_val = self.auth_service_proxy_instance.__call__(*args, **kwargs)
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/authproxy.py", line 152, in __call__
+    response = self._request('POST', self.__url.path, postdata.encode('utf-8'))
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/authproxy.py", line 126, in _request
+    return self._get_response()
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/authproxy.py", line 170, in _get_response
+    raise JSONRPCException({
+Traceback (most recent call last):
+  File "/home/guerilla/dogecoin/qa/rpc-tests/getchaintips.py", line 63, in <module>
+    GetChainTipsTest ().main ()
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/test_framework.py", line 164, in main
+    stop_nodes(self.nodes)
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/util.py", line 386, in stop_nodes
+    stop_node(node, i)
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/util.py", line 380, in stop_node
+    return_code = bitcoind_processes[i].wait(timeout=BITCOIND_PROC_WAIT_TIMEOUT)
+  File "/usr/lib/python3.8/subprocess.py", line 1083, in wait
+    return self._wait(timeout=timeout)
+  File "/usr/lib/python3.8/subprocess.py", line 1798, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['dogecoind', '-datadir=/tmp/testjfm0j5d2/504/node0', '-server', '-keypool=1', '-discover=0', '-rest', '-mocktime=0']' timed out after 60 seconds
+
+Pass: False, Duration: 122 s
+
+
+rest.py:
+Initializing test directory /tmp/testwux126zz/503
+Mining blocks...
+JSONRPC error: 'generate' RPC took longer than 30.000000 seconds. Consider using larger timeout for calls that take longer to return.
+Stopping nodes
+WARN: Unable to stop node: CannotSendRequest('Request-sent')
+
+stderr:
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/test_framework.py", line 145, in main
+    self.run_test()
+  File "/home/guerilla/dogecoin/qa/rpc-tests/rest.py", line 342, in run_test
+    newblockhash = self.nodes[1].generate(1)
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/coverage.py", line 49, in __call__
+    return_val = self.auth_service_proxy_instance.__call__(*args, **kwargs)
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/authproxy.py", line 152, in __call__
+    response = self._request('POST', self.__url.path, postdata.encode('utf-8'))
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/authproxy.py", line 126, in _request
+    return self._get_response()
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/authproxy.py", line 170, in _get_response
+    raise JSONRPCException({
+Traceback (most recent call last):
+  File "/home/guerilla/dogecoin/qa/rpc-tests/rest.py", line 403, in <module>
+    RESTTest ().main ()
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/test_framework.py", line 164, in main
+    stop_nodes(self.nodes)
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/util.py", line 386, in stop_nodes
+    stop_node(node, i)
+  File "/home/guerilla/dogecoin/qa/rpc-tests/test_framework/util.py", line 380, in stop_node
+    return_code = bitcoind_processes[i].wait(timeout=BITCOIND_PROC_WAIT_TIMEOUT)
+  File "/usr/lib/python3.8/subprocess.py", line 1083, in wait
+    return self._wait(timeout=timeout)
+  File "/usr/lib/python3.8/subprocess.py", line 1798, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['dogecoind', '-datadir=/tmp/testwux126zz/503/node1', '-server', '-keypool=1', '-discover=0', '-rest', '-mocktime=0']' timed out after 60 seconds
+
+Pass: False, Duration: 107 s
+
+##
+
+
+
 
 
 
