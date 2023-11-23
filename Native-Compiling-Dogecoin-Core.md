@@ -83,14 +83,15 @@ sudo apt update
 sudo apt upgrade
 ```
 #
+# Hosts (Build without sudo and as non-root):
 
 
 ### Name: x86_64-linux-nowallet
 ### Host: x86_64-unknown-linux-gnu
 
 
-
-### Build (without sudo and as non-root):
+#
+#### 
 #
 
 #### Clean build cache:
