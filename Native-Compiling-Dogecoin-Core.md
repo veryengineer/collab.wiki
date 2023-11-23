@@ -185,6 +185,11 @@ Now run the regression test with:
 ```
 qa/pull-tester/rpc-tests.py
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/d5b6a99e-2646-467f-b154-144db831ebe0)
+
+```
+qa/pull-tester/rpc-tests.py --coverage
+```
 
 
 
