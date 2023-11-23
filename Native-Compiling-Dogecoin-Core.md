@@ -44,7 +44,7 @@ cd dogecoin
 ```
 
 
-### Install build tools and dependencies:
+#### Install build tools and dependencies:
 
 ```
 sudo apt install build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-system-dev libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev libboost-test-dev libboost-thread-dev autoconf binutils-gold ca-certificates curl faketime git-core libtool pkg-config python bison
