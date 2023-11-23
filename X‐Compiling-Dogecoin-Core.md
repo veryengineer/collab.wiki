@@ -3,8 +3,8 @@
           - x86_64-macos
           - x86_64-win
           - x86_64-win-experimental
-          - x86_64-linux-experimental
 
+## Machine: Ubuntu Focal x64 VM
 ```
 lsb_release -a
 ```
@@ -25,13 +25,15 @@ This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 Written by Roland McGrath and Ulrich Drepper.
 
+#
+
 ## These packages are necessary for everything: 
 
 ```
 sudo apt-get install autoconf automake make binutils ca-certificates curl faketime git-core libtool pkg-config python bison
 sudo apt install g++-multilib bc python3-zmq
 ```
-
+#
 
 ### Host: i686-pc-linux-gnu
 #### With Qt Gui and wallet/ static 
