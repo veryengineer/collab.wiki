@@ -1,7 +1,5 @@
 
-          - i686-win
           - x86_64-macos
-          - x86_64-win
           - x86_64-win-experimental
 
 ## Machine: Ubuntu Focal x64 VM
