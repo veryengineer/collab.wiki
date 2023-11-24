@@ -450,6 +450,7 @@ make -j`nproc` check
 ### Name: x86_64-macos
 #### Host: x86_64-apple-darwin11
 
+``````
 make distclean
 sudo rm -rf depends/built depends/work depends/sources
 sudo apt update
@@ -462,7 +463,7 @@ make -C depends HOST=x86_64-apple-darwin11
 ./autogen.sh
 ./configure --prefix=`pwd`/depends/x86_64-apple-darwin11 --with-gui=qt5 --disable-tests
 make -j$(nproc)
-
+``````
 
 
 
