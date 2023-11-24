@@ -252,6 +252,16 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ![image](https://github.com/veryengineer/collab/assets/119521071/08c2cf94-f3c1-4189-8cf4-151d16bea61b)
 
 ## *This is still experimental but this is Armv7 tested on Raspberry Pi 3/4
+
+#
+### Name: x86_64-linux-dbg
+#### Host: x86_64-unknown-linux-gnu
+
+
+
+#
+### Name: x86_64-win
+### Host: x86_64-w64-mingw32
 #### Install additional dependencies for this specific architecture:
 
 ```
