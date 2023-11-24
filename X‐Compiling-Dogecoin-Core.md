@@ -1,5 +1,4 @@
 
-          - x86_64-macos
 
 ## Machine: Ubuntu Focal x64 VM
 ```
