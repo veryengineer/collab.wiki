@@ -317,7 +317,7 @@ make -j$(nproc)   ## Do not run check
 #### Install additional dependencies for this specific architecture:
 
 ```
-sudo apt install build-essential libtool autotools-dev automake pkg-config bsdmainutils curl ca-certificates ccache python3 rsync git procps bison nsis g++-mingw-w64-x86-64 wine64 bc wine-binfmt g++ mingw-w64 nsis zip
+python3 nsis g++-mingw-w64-x86-64 wine64 bc wine-binfmt
 ```
 
 Force remove mono-runtime for Windows Builds:
@@ -347,6 +347,7 @@ Clean your previous build cache:
 
 ```
 make distclean
+sudo rm -rf depends/built depends/work depends/sources
 ```
 
 
@@ -373,19 +374,14 @@ Build and check:
 ```
 make -j`nproc` check
 ```
-
-
-If all went well you should have:
-
-![image](https://user-images.githubusercontent.com/119521071/217433563-7f87684c-37e1-4ad3-b0a0-34be28bf63a6.png)
-
-![image](https://user-images.githubusercontent.com/119521071/217433598-fff5b43b-9948-43aa-b581-1b13a277cac1.png)
-
-![image](https://user-images.githubusercontent.com/119521071/217433641-8455d8af-13d0-4ea8-9003-d3d3fa90c332.png)
+![image](https://github.com/veryengineer/collab/assets/119521071/d4201f66-2826-473e-a4f3-ba0a044aa1e4)
+![image](https://github.com/veryengineer/collab/assets/119521071/06cfb38b-3852-47af-8d88-a316155f7fb5)
+![image](https://github.com/veryengineer/collab/assets/119521071/5bd1ae80-e65f-4200-ad9d-9d65b1d76f70)
 
 
 
-### Very Nice!
+
+
 
 
 
