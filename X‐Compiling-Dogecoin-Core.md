@@ -446,6 +446,9 @@ make -j`nproc` check
 ![image](https://github.com/veryengineer/collab/assets/119521071/4366eaa3-e0f7-41b1-8ae2-a2ebcea5aee0)
 
 
+#
+### Name: x86_64-macos
+#### Host: x86_64-apple-darwin11
 
 
 
