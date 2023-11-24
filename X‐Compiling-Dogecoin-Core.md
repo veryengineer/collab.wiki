@@ -254,13 +254,65 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ## *This is still experimental but this is Armv7 tested on Raspberry Pi 3/4
 
 #
-### Name: x86_64-linux-dbg
-#### Host: x86_64-unknown-linux-gnu
+### Name: i686-win
+#### Host: i686-w64-mingw32
+#### Install additional dependencies for this specific architecture:
 
+```
+git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
+cd dogecoin
+
+```
+sudo apt install python3 nsis g++-mingw-w64-i686 wine-stable bc wine-binfmt binfmt-support
+```
+
+#### Setup architecture and compiler:
+
+```
+sudo dpkg --add-architecture i386
+```
+```
+OS_FLAVOR=$(cat /etc/*ease | grep UBUNTU_CODENAME | cut -d "=" -f 2)
+```
+```
+if [ ! -d "/etc/apt/keyrings" ]; then sudo mkdir -pm755 /etc/apt/keyrings; fi
+```
+```
+sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key
+```
+```
+sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/ubuntu/dists/$OS_FLAVOR/winehq-$OS_FLAVOR.sources
+```
+```
+sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+```
+```
+sudo apt-get update
+sudo apt-get install -y --allow-downgrades libgd3/$OS_FLAVOR libpcre2-8-0/$OS_FLAVOR libpcre2-16-0/$OS_FLAVOR libpcre2-32-0/$OS_FLAVOR libpcre2-posix2/$OS_FLAVOR
+```
+```
+sudo apt-get purge -yq libmono* moby* mono* php* libgdiplus libpcre2-posix3 libzip4
+
+```
+```
+sudo update-alternatives --set i686-w64-mingw32-gcc /usr/bin/i686-w64-mingw32-gcc-posix
+sudo update-alternatives --set i686-w64-mingw32-g++  /usr/bin/i686-w64-mingw32-g++-posix
+sudo update-binfmts --import /usr/share/binfmts/wine
+```
+```
+make distclean
+sudo rm -rf depends/built depends/work depends/sources
+```
+```
+make -j$(nproc) -C depends HOST=i686-w64-mingw32
+/autogen.sh
+./configure --prefix=`pwd`/depends/i686-w64-mingw32 --with-gui=qt5
+make -j$(nproc)   ## Do not run check 
+```
 
 
 #
-### Name: x86_64-win
+## Name: x86_64-win
 ### Host: x86_64-w64-mingw32
 #### Install additional dependencies for this specific architecture:
 
