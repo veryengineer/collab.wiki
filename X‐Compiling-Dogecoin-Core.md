@@ -450,6 +450,18 @@ make -j`nproc` check
 ### Name: x86_64-macos
 #### Host: x86_64-apple-darwin11
 
+make distclean
+sudo rm -rf depends/built depends/work depends/sources
+sudo apt update
+sudo apt install build-essential libtool autotools-dev automake pkg-config bsdmainutils curl ca-certificates ccache cmake imagemagick libcap-dev librsvg2-bin libz-dev libtiff-tools libtinfo5 python-is-python3 python3-setuptools wget xorriso libtinfo5 libbz2-dev python3 rsync git procps bison
+
+wget https://gist.githubusercontent.com/xanimo/7b3ae8f43e3b8b3834e7e281dc263de2/raw/22c72d80ce1d8e5710a9a2d1edaa8efe2c6f621d/macos-sdk.sh
+sudo chmod +x macos-sdk.sh
+./macos-sdk.sh
+make -C depends HOST=x86_64-apple-darwin11
+./autogen.sh
+./configure --prefix=`pwd`/depends/x86_64-apple-darwin11 --with-gui=qt5 --disable-tests
+make -j$(nproc)
 
 
 
