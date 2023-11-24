@@ -166,10 +166,47 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/631fe95e-ba0e-4fce-8b0a-fefc6983f326)
 
-############################
-I gotta keep running the gauntlet here but I'll come back to aarch64 with Qt
-############################
+## Name: aarch64-linux-experimental
+### Host: aarch64-linux-gnu
+#### With wallet and Qt Gui/ static (Thanks to Xanimo for porting Qt)
 
+## Clean previous build and setup git branch:
+
+```
+make distclean
+sudo rm -rf depends/built depends/work depends/sources
+```
+```
+git remote add xanimo https://github.com/xanimo/dogecoin
+```
+```
+git fetch xanimo
+```
+```
+git checkout -b 1.14.7-dev-qt xanimo/1.14.7-dev-qt
+```
+```
+git remote -v
+```
+```
+make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined"
+```
+```
+./autogen.sh
+```
+```
+./configure --prefix=`pwd`/depends/aarch64-linux-gnu --with-gui=qt5 --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --with-armv8-crypto --enable-experimental --disable-shared --enable-static
+```
+```
+make -j$(nproc)
+```
+```
+qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
+```
+
+![image](https://github.com/veryengineer/collab/assets/119521071/b794c298-a688-4c8b-8338-2cf734e172ba)
+![image](https://github.com/veryengineer/collab/assets/119521071/12ac50d4-d109-4326-8d6e-e49f32dbdf43)
+## *This is still experimental but this is Armv8 tested on Rockchip
 
 ## Name: aarch64-linux
 ### Host: aarch64-linux-gnu
@@ -177,159 +214,6 @@ I gotta keep running the gauntlet here but I'll come back to aarch64 with Qt
 
 
 
-
-
-## Bulding Host x86_64-pc-linux-gnu (Linux)
-
-### _This assumes you have already forked and locally built Dogcoin Core_
-
-#
-#### Install additional dependencies for this specific architecture:
-
-```
-sudo apt install autoconf automake binutils-gold ca-certificates curl faketime git-core libtool pkg-config python bison
-```
-
-Clean your previous build cache:
-
-```
-make distclean
-```
-
-Checkout development branch 1.14.7-dev
-
-```
-git checkout -b 1.14.7-dev-depends upstream/1.14.7-dev
-```
-
-Build dependencies w/o qt first (do another later without "NO_QT=1"):
-
-```
-make -j`nproc` -C depends HOST=x86_64-pc-linux-gnu NO_QT=1
-```
-
-Configure to use depends:
-
-
-```
-./autogen.sh
-```
-
-```
-./configure --prefix=`pwd`/depends/x86_64-pc-linux-gnu
-```
-
-Build and check:
-
-
-```
-make -j`nproc` check
-```
-
-
-If all went well you should have:
-
-![image](https://user-images.githubusercontent.com/119521071/217271991-b802290f-391b-4091-bc96-23c15e8b5103.png)
-
-
-![image](https://user-images.githubusercontent.com/119521071/217271773-4c38e0c9-361a-4d41-ba3e-bc0df5fbfcaf.png)
-
-
-![image](https://user-images.githubusercontent.com/119521071/217270601-c2863fdb-eea8-4288-ae65-e43e02899f11.png)
-
-
-### Very Nice!
-
-#
-# Build with QT
-
-
-Dependencies required for QT build:
-
-```
-sudo apt install build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-system-dev libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev libboost-test-dev libboost-thread-dev autoconf binutils-gold ca-certificates curl faketime git-core libtool pkg-config python bison
-```
-
-```
-sudo apt install libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev libxcb-xkb-dev
-```
-
-Clean previous build cache:
-
-```
-make distclean
-```
-
-Build depends without "NO_QT=1"
-
-```
-make -j`nproc` -C depends HOST=x86_64-pc-linux-gnu
-```
-
-```
-./autogen.sh
-```
-
-```
-./configure --prefix=`pwd`/depends/x86_64-pc-linux-gnu
-```
-
-```
-make -j`nproc` check
-```
-
-If all went well you should have something like the following:
-
-![image](https://user-images.githubusercontent.com/119521071/217341055-893a1da8-e735-4b3f-8d04-8065828ef648.png)
-
-![image](https://user-images.githubusercontent.com/119521071/217341141-e1a4145e-d38d-4c6b-a5a7-75ac9ff24758.png)
-
-![image](https://user-images.githubusercontent.com/119521071/217341180-65b65d01-c725-41f4-b640-0bab1169f20c.png)
-
-
-## Very Nice!
-
-
-
-
-
-
-
-
-
-# Building Host X86_64-w64mingw32-gcc (Windows)
-
-### _This assumes you have already forked and locally built Dogcoin Core_
-
-#
-
-Checkout development branch 1.14.7-dev if you haven't already:
-
-```
-git checkout -b 1.14.7-dev-depends upstream/1.14.7-dev
-```
-
-Change directory to /dogecoin
-
-```
-cd dogecoin
-```
-
-Add i-386 architecture:
-
-```
-sudo dpkg --add-architecture i386
-```
-
-Update system:
-
-```
-sudo apt update
-```
-
-```
-sudo apt dist-upgrade
-```
 
 
 #### Install additional dependencies for this specific architecture:
