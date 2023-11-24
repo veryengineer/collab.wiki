@@ -315,7 +315,7 @@ make -j$(nproc)   ## Do not run check
 #### Install additional dependencies for this specific architecture:
 
 ```
-python3 nsis g++-mingw-w64-x86-64 wine64 bc wine-binfmt
+sudo apt install python3 nsis g++-mingw-w64-x86-64 wine64 bc wine-binfmt
 ```
 
 Force remove mono-runtime for Windows Builds:
@@ -372,12 +372,79 @@ Build and check:
 ```
 make -j`nproc` check
 ```
+
 ![image](https://github.com/veryengineer/collab/assets/119521071/d4201f66-2826-473e-a4f3-ba0a044aa1e4)
 ![image](https://github.com/veryengineer/collab/assets/119521071/06cfb38b-3852-47af-8d88-a316155f7fb5)
 ![image](https://github.com/veryengineer/collab/assets/119521071/5bd1ae80-e65f-4200-ad9d-9d65b1d76f70)
 
 
+#
+### Name: x86_64-win-experimental
+#### Host: x86_64-w64-mingw32
 
+
+```
+sudo apt install python3 nsis g++-mingw-w64-x86-64 wine64 bc wine-binfmt
+```
+
+Force remove mono-runtime for Windows Builds:
+
+
+```
+sudo dpkg -s mono-runtime && sudo apt-get remove mono-runtime || echo "Very nothing to uninstall."
+```
+
+Set symbolic links and defaults for gcc and g++ compilers:
+
+```
+sudo update-alternatives --set x86_64-w64-mingw32-gcc  /usr/bin/x86_64-w64-mingw32-gcc-posix
+```
+
+```
+sudo update-alternatives --set x86_64-w64-mingw32-g++  /usr/bin/x86_64-w64-mingw32-g++-posix
+```
+
+Update registered binary formats and definitions for Wine:
+
+```
+sudo update-binfmts --import /usr/share/binfmts/wine
+```
+
+Clean your previous build cache:
+
+```
+make distclean
+sudo rm -rf depends/built depends/work depends/sources
+```
+
+
+Build dependencies:
+
+```
+make -j`nproc` -C depends HOST=x86_64-w64-mingw32
+```
+
+Configure Build options:
+
+
+```
+./autogen.sh
+```
+
+```
+./configure --prefix=`pwd`/depends/x86_64-w64-mingw32 --enable-gui=qt5
+```
+
+Build and check:
+
+
+```
+make -j`nproc` check
+```
+
+![image](https://github.com/veryengineer/collab/assets/119521071/e362a617-7708-4ebe-a465-cdb4c4e616bf)
+![image](https://github.com/veryengineer/collab/assets/119521071/68dcb3c4-02d8-4a9d-b08b-4438d348c25c)
+![image](https://github.com/veryengineer/collab/assets/119521071/4366eaa3-e0f7-41b1-8ae2-a2ebcea5aee0)
 
 
 
