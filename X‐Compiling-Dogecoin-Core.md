@@ -70,9 +70,7 @@ qa/pull-tester/rpc-tests.py
 ```
 qa/pull-tester/rpc-tests.py -extended
 ```
-
-
-
+#
 ### Host: arm-linux-gnueabihf
 #### With wallet- NO Qt Gui/ static 
 
@@ -210,10 +208,45 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 ## Name: aarch64-linux
 ### Host: aarch64-linux-gnu
-#### With wallet- NO Qt Gui/ static 
+#### With wallet and Qt Gui/ static (Thanks to Xanimo for porting Qt)
 
 
+## Clean previous build and setup git branch:
 
+```
+make distclean
+sudo rm -rf depends/built depends/work depends/sources
+```
+```
+git remote add xanimo https://github.com/xanimo/dogecoin
+```
+```
+git fetch xanimo
+```
+```
+git checkout -b 1.14.7-dev-qt xanimo/1.14.7-dev-qt
+```
+```
+git remote -v
+```
+```
+make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined"
+```
+```
+./autogen.sh
+```
+```
+./configure --prefix=`pwd`/depends/aarch64-linux-gnu --with-gui=qt5 --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --enable-experimental --disable-shared --enable-static
+```
+```
+make -j$(nproc)
+```
+```
+qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
+```
+
+![image](https://github.com/veryengineer/collab/assets/119521071/0241cbc0-916f-431b-aa4c-ae59a640df4b)
+![image](https://github.com/veryengineer/collab/assets/119521071/08c2cf94-f3c1-4189-8cf4-151d16bea61b)
 
 
 #### Install additional dependencies for this specific architecture:
