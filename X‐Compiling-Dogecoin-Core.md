@@ -261,7 +261,7 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ```
 git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
 cd dogecoin
-
+```
 ```
 sudo apt install python3 nsis g++-mingw-w64-i686 wine-stable bc wine-binfmt binfmt-support
 ```
