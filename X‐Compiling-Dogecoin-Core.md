@@ -162,6 +162,7 @@ make -j$(nproc)
 ```
 qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
 ```
+
 ![image](https://github.com/veryengineer/collab/assets/119521071/631fe95e-ba0e-4fce-8b0a-fefc6983f326)
 
 ## Name: aarch64-linux-experimental
@@ -201,6 +202,7 @@ make -j$(nproc)
 ```
 qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
 ```
+
 
 ![image](https://github.com/veryengineer/collab/assets/119521071/b794c298-a688-4c8b-8338-2cf734e172ba)
 ![image](https://github.com/veryengineer/collab/assets/119521071/12ac50d4-d109-4326-8d6e-e49f32dbdf43)
@@ -245,10 +247,11 @@ make -j$(nproc)
 qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
 ```
 
+
 ![image](https://github.com/veryengineer/collab/assets/119521071/0241cbc0-916f-431b-aa4c-ae59a640df4b)
 ![image](https://github.com/veryengineer/collab/assets/119521071/08c2cf94-f3c1-4189-8cf4-151d16bea61b)
 
-
+## *This is still experimental but this is Armv7 tested on Raspberry Pi 3/4
 #### Install additional dependencies for this specific architecture:
 
 ```
