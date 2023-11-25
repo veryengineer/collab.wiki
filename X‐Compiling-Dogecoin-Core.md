@@ -48,7 +48,8 @@ python \
 bison \
 g++-multilib \
 bc \
-python3-zmq -y
+python3-zmq
+python3-pip -y
 ```
 
 ```
@@ -57,6 +58,15 @@ git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
 ```
 cd dogecoin
 ```
+
+### Install regression testing dependencies from script:
+```
+./qa/pull-tester/install-deps.sh
+```
+```
+./qa/pull-tester/install-deps.sh -extended
+```
+
 #
 
 ## Hosts:
@@ -98,19 +108,7 @@ make -j$(nproc) check
 ![image](https://github.com/veryengineer/collab/assets/119521071/718e1385-23ab-4934-a017-119c49f24ba6)
 ![image](https://github.com/veryengineer/collab/assets/119521071/a3e72f61-1e9c-4d71-bacc-b9dae7f39ab1)
 
-## Regression test: 
 
-```
-sudo apt-get install -y python3-pip
-```
-
-### Install regression testing dependencies from script:
-```
-./qa/pull-tester/install-deps.sh
-```
-```
-./qa/pull-tester/install-deps.sh -extended
-```
 
 #### Now run the regression test with:
 ```
