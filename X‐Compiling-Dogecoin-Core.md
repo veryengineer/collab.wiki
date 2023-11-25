@@ -179,11 +179,10 @@ qemu-arm -E LD_LIBRARY_PATH=/usr/arm-linux-gnueabihf/lib/ /usr/arm-linux-gnueabi
 ![image](https://github.com/veryengineer/collab/assets/119521071/4e637f7e-3d33-4e8e-8580-e15972161c0a)
 
 
+#
 #### aarch64-linux-experimental:
-#### Host: aarch64-linux-gnu
-#### With wallet- NO Qt-Gui/ static libraries 
+##### *With wallet- NO Qt-Gui/ static libraries
 
-Clean build cache:
 ```
 make distclean
 ```
@@ -194,7 +193,7 @@ sudo rm -rf depends/built depends/work depends/sources
 ```
 
 ```
-sudo apt install g++-arm-linux-gnueabihf qemu-user-static qemu-user
+sudo apt install g++-aarch64-linux-gnu qemu-user-static qemu-user
 ```
 ```
 make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined" 
