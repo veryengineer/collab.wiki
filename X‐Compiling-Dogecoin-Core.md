@@ -50,16 +50,23 @@ g++-multilib \
 bc \
 python3-zmq -y
 ```
+
+```
+git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
+```
+```
+cd dogecoin
+```
 #
 
 ## Hosts:
  - [i686-linux](#i686-pc-linux-gnu)
- - [i686-win](#i686-win)
+ - [i686-win](#i686-w64-mingw32)
  - [i686-linux](#i686-linux)
  - [i686-linux](#i686-linux)
  - [i686-linux](#i686-linux)
  
-          - i686-win
+          
           - x86_64-linux-dbg
           - x86_64-linux-nowallet
           - x86_64-macos
@@ -74,12 +81,6 @@ python3-zmq -y
  
 ##### *With Qt-Gui and wallet/ static libraries
 
-```
-git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
-```
-```
-cd dogecoin
-```
 ```
 make -j$(nproc) -C depends HOST=i686-pc-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS \
 -all-static -no-undefined"
@@ -307,8 +308,7 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ## *This is still experimental but this is Armv8 tested on Raspberry Pi 3/4
 
 #
-### Name: i686-win
-#### Host: i686-w64-mingw32
+#### i686-w64-mingw32
 #### Install additional dependencies for this specific architecture:
 
 ```
