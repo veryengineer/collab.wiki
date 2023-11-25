@@ -1,7 +1,7 @@
 # Dogecoin Core 1.14.7-dev
  - [Build specs](#specs) 
  - [Global Dependencies](#dependencies) 
- - [Host list](#hosts)  
+ - [Architecture](#architecture)  
 #
 ## Specs
 ### Machine: 
@@ -69,24 +69,28 @@ cd dogecoin
 
 #
 
-## Hosts:
- - [i686-linux](#i686-pc-linux-gnu)
- - [i686-win](#i686-w64-mingw32)
- - [i686-linux](#i686-linux)
- - [i686-linux](#i686-linux)
- - [i686-linux](#i686-linux)
+## Architecture:
+
+### i686:
+ - [-i686-linux](#i686-pc-linux-gnu)
+ - [-i686-win](#i686-w64-mingw32)
+
+### armf:
+ - [-armhf-linux](#arm-linux-gnueabihf)
+
+### aarch64:
+ - [-aarch64-linux-experimental](#aarch64-linux-experimental)
+ - [-aarch64-linux-sha512-experimental](#aarch64-linux-sha512-experimental)
+ - [-aarch64-linux](#aarch64-linux)
+
+### x86_64:
+ - [x86_64-linux-dbg](x86_64-linux-dbg)
+ - [x86_64-linux-nowallet](x86_64-linux-nowallet)
+ - [x86_64-macos](x86_64-macos)
+ - [x86_64-win](x86_64-win)
+ - [x86_64-win-experimental](x86_64-win-experimental)
+ - [x86_64-linux-experimental](x86_64-linux-experimental)
  
-          
-          - x86_64-linux-dbg
-          - x86_64-linux-nowallet
-          - x86_64-macos
-          - x86_64-win
-          - x86_64-win-experimental
-          - x86_64-linux-experimental
- - aarch64-linux
-          - aarch64-linux-experimental
-          - aarch64-linux-sha512-experimental
-          - armhf-linux
 #### i686-pc-linux-gnu:
  
 ##### *With Qt-Gui and wallet/ static libraries
@@ -137,39 +141,60 @@ qa/pull-tester/rpc-tests.py --coverage
 ![image](https://github.com/veryengineer/collab/assets/119521071/1100bacf-9f22-4b34-abc7-c800d03c1a3b)
 
 #
-### Host: arm-linux-gnueabihf
-#### With wallet- NO Qt Gui/ static 
+#### arm-linux-gnueabihf
+##### *With wallet- NO Qt-Gui/ static libraries
 
+Clean build cache:
 ```
 make distclean
 ```
+
+Remove previous dependencies:
 ```
 sudo rm -rf depends/built depends/work depends/sources
 ```
+
 ```
 sudo apt install g++-arm-linux-gnueabihf qemu-user-static qemu-user
 ```
 ```
 make -j$(nproc) -C depends HOST=arm-linux-gnueabihf LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined" 
+```
+```
 ./autogen.sh
+```
+```
 ./configure --prefix=`pwd`/depends/arm-linux-gnueabihf --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static
+```
+```
 make -j$(nproc)
 ```
 
 ### Test with following script:
+(Thank you EdTubbs)
+
 ```
 qemu-arm -E LD_LIBRARY_PATH=/usr/arm-linux-gnueabihf/lib/ /usr/arm-linux-gnueabihf/lib/ld-linux-armhf.so.3 src/test/test_dogecoin
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/4e637f7e-3d33-4e8e-8580-e15972161c0a)
 
 
-## Name: aarch64-linux-experimental
-### Host: aarch64-linux-gnu
-#### With wallet- NO Qt Gui/ static 
+#### aarch64-linux-experimental:
+#### Host: aarch64-linux-gnu
+#### With wallet- NO Qt-Gui/ static libraries 
 
+Clean build cache:
 ```
 make distclean
+```
+
+Remove previous dependencies:
+```
 sudo rm -rf depends/built depends/work depends/sources
+```
+
+```
+sudo apt install g++-arm-linux-gnueabihf qemu-user-static qemu-user
 ```
 ```
 make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined" 
@@ -233,7 +258,7 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 ![image](https://github.com/veryengineer/collab/assets/119521071/631fe95e-ba0e-4fce-8b0a-fefc6983f326)
 
-## Name: aarch64-linux-experimental
+## Name: aarch64-linux-experimental-with-gui
 ### Host: aarch64-linux-gnu
 #### With wallet and Qt Gui/ static 
 (Thanks to Xanimo for porting Qt)
@@ -325,8 +350,10 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ## *This is still experimental but this is Armv8 tested on Raspberry Pi 3/4
 
 #
-#### i686-w64-mingw32
-#### Install additional dependencies for this specific architecture:
+
+#### i686-w64-mingw32:
+
+##### Install additional dependencies for this specific architecture:
 
 ```
 git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
