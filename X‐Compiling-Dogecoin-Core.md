@@ -49,10 +49,22 @@ python3-zmq
 
 ```
 git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
+```
+```
 cd dogecoin
-make -j$(nproc) -C depends HOST=i686-pc-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined"
+```
+```
+make -j$(nproc) -C depends HOST=i686-pc-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS \
+-all-static -no-undefined"
+```
+```
 ./autogen.sh
-./configure --prefix=`pwd`/depends/i686-pc-linux-gnu --with-gui=qt5 --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-zmq
+```
+```
+./configure --prefix=`pwd`/depends/i686-pc-linux-gnu --with-gui=qt5 --enable-reduce-exports \
+--enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-zmq
+```
+```
 make -j$(nproc) check
 ```
 ![image](https://github.com/veryengineer/collab/assets/119521071/718e1385-23ab-4934-a017-119c49f24ba6)
