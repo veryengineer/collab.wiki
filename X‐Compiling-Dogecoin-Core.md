@@ -188,7 +188,8 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 ## Name: aarch64-linux-experimental
 ### Host: aarch64-linux-gnu
-#### With wallet and Qt Gui/ static (Thanks to Xanimo for porting Qt)
+#### With wallet and Qt Gui/ static 
+(Thanks to Xanimo for porting Qt)
 
 ## Clean previous build and setup git branch:
 
@@ -227,11 +228,13 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 ![image](https://github.com/veryengineer/collab/assets/119521071/b794c298-a688-4c8b-8338-2cf734e172ba)
 ![image](https://github.com/veryengineer/collab/assets/119521071/12ac50d4-d109-4326-8d6e-e49f32dbdf43)
-## *This is still experimental but this is Armv8 tested on Rockchip (Thanks to EdTubbs for working on and help with CPU cryptography intrinsics)
+## *This is still experimental but this is Armv8 tested on Rockchip 
+(Thanks to EdTubbs for working on and help with CPU cryptography intrinsics)
 
 ## Name: aarch64-linux
 ### Host: aarch64-linux-gnu
-#### With wallet and Qt Gui/ static (Thanks to Xanimo for porting Qt)
+#### With wallet and Qt Gui/ static 
+(Thanks to Xanimo for porting Qt)
 
 
 ## Clean previous build and setup git branch:
