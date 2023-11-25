@@ -119,6 +119,12 @@ qa/pull-tester/rpc-tests.py
 ```
 qa/pull-tester/rpc-tests.py -extended
 ```
+
+```
+qa/pull-tester/rpc-tests.py --coverage
+```
+![image](https://github.com/veryengineer/collab/assets/119521071/1100bacf-9f22-4b34-abc7-c800d03c1a3b)
+
 #
 ### Host: arm-linux-gnueabihf
 #### With wallet- NO Qt Gui/ static 
