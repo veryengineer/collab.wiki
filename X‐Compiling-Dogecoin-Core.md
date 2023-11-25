@@ -1,6 +1,13 @@
+# Dogecoin Core 1.14.7-dev
+ - [Build specs](#specs) 
+ - [Global Dependencies](#dependencies) 
+ - [Host list](#hosts)  
+#
+## Specs
+### Machine: 
+- Ubuntu Focal Server VM
+   - 4 cores/4G RAM minimum
 
-
-## Machine: Ubuntu Focal x64 VM
 ```
 lsb_release -a
 ```
@@ -23,7 +30,8 @@ Written by Roland McGrath and Ulrich Drepper.
 
 #
 
-## These packages are necessary for everything: 
+## Dependencies:
+### The following packages are necessary for everything: 
 
 ```
 sudo apt-get install autoconf \
@@ -40,12 +48,31 @@ python \
 bison \
 g++-multilib \
 bc \
-python3-zmq
+python3-zmq -y
 ```
 #
 
-### Host: i686-pc-linux-gnu
-#### With Qt Gui and wallet/ static 
+## Hosts:
+ - [i686-linux](#i686-pc-linux-gnu)
+ - [i686-win](#i686-win)
+ - [i686-linux](#i686-linux)
+ - [i686-linux](#i686-linux)
+ - [i686-linux](#i686-linux)
+ 
+          - i686-win
+          - x86_64-linux-dbg
+          - x86_64-linux-nowallet
+          - x86_64-macos
+          - x86_64-win
+          - x86_64-win-experimental
+          - x86_64-linux-experimental
+ - aarch64-linux
+          - aarch64-linux-experimental
+          - aarch64-linux-sha512-experimental
+          - armhf-linux
+#### i686-pc-linux-gnu:
+ 
+##### *With Qt-Gui and wallet/ static libraries
 
 ```
 git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
@@ -88,6 +115,8 @@ sudo apt-get install -y python3-pip
 ```
 qa/pull-tester/rpc-tests.py
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/ed2bee60-af09-4379-b13a-36fdcc15790e)
+
 ```
 qa/pull-tester/rpc-tests.py -extended
 ```
