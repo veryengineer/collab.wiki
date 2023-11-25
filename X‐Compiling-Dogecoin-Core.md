@@ -91,6 +91,16 @@ cd dogecoin
  
 ##### *With Qt-Gui and wallet/ static libraries
 
+Clean build cache:
+```
+make distclean
+```
+
+Remove previous dependencies:
+```
+sudo rm -rf depends/built depends/work depends/sources
+```
+
 ```
 make -j$(nproc) -C depends HOST=i686-pc-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS \
 -all-static -no-undefined"
@@ -119,6 +129,7 @@ qa/pull-tester/rpc-tests.py
 ```
 qa/pull-tester/rpc-tests.py -extended
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/085307ce-be77-4a5c-a5c4-d82da8b4377d)
 
 ```
 qa/pull-tester/rpc-tests.py --coverage
@@ -131,6 +142,8 @@ qa/pull-tester/rpc-tests.py --coverage
 
 ```
 make distclean
+```
+```
 sudo rm -rf depends/built depends/work depends/sources
 ```
 ```
