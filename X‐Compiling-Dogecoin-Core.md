@@ -5,20 +5,20 @@
 #
 ## Specs
 ### Machine: 
-- Ubuntu Focal Server VM
+- Ubuntu Focal Live Server VM (Second test with Ubuntu Legacy Server VM)
    - 4 cores/4G RAM minimum
 
 ```
 lsb_release -a
 ```
 Distributor ID: Ubuntu
-Description:    Ubuntu 20.04.5 LTS
+Description:    Ubuntu 20.04.5 LTS (Ubuntu 20.04.6 LTS)
 Release:        20.04
 Codename:       focal
 ```
 uname -mrs
 ```
-Linux 5.4.0-167-generic x86_64
+Linux 5.4.0-167-generic x86_64 (Linux 5.4.0-42-generic x86_64)
 ```
 ldd --version
 ```
