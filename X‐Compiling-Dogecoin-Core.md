@@ -26,20 +26,20 @@ Written by Roland McGrath and Ulrich Drepper.
 ## These packages are necessary for everything: 
 
 ```
-sudo apt-get install autoconf /
-automake /
-make /
-binutils /
-ca-certificates 
-curl 
-faketime 
-git-core 
-libtool 
-pkg-config 
-python /
-bison /
-g++-multilib /
-bc /
+sudo apt-get install autoconf \
+automake \
+make \
+binutils \
+ca-certificates \
+curl \
+faketime \
+git-core \
+libtool \
+pkg-config \
+python \
+bison \
+g++-multilib \
+bc \
 python3-zmq
 ```
 #
