@@ -610,8 +610,8 @@ make -j`nproc` check
 
 
 #
-### Name: x86_64-macos
-#### Host: x86_64-apple-darwin11
+#### x86_64-apple-darwin11:
+#####  
 
 ``````
 make distclean
