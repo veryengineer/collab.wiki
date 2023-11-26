@@ -472,9 +472,9 @@ make -j$(nproc) check
 
 
 #
-## Name: x86_64-win
-### Host: x86_64-w64-mingw32
-#### Install additional dependencies for this specific architecture:
+### x86_64-win:
+##### *With wallet and Qt-Gui/ static libraries
+#
 
 ```
 sudo apt install python3 nsis g++-mingw-w64-x86-64 wine64 bc wine-binfmt
@@ -541,9 +541,9 @@ make -j`nproc` check
 
 
 #
-### Name: x86_64-win-experimental
-#### Host: x86_64-w64-mingw32
-
+#### x86_64-win-experimental
+##### *With wallet and Qt-Gui/ static libraries
+#
 
 ```
 sudo apt install python3 nsis g++-mingw-w64-x86-64 wine64 bc wine-binfmt
@@ -583,7 +583,7 @@ sudo rm -rf depends/built depends/work depends/sources
 Build dependencies:
 
 ```
-make -j`nproc` -C depends HOST=x86_64-w64-mingw32
+make -j`nproc` -C depends HOST=x86_64-w64-mingw32 AVX2=1 MINGW=1
 ```
 
 Configure Build options:
