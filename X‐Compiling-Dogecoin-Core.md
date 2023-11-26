@@ -83,8 +83,6 @@ cd dogecoin
  - [-aarch64-linux](#aarch64-linux)
 
 ### x86_64:
- - [x86_64-linux-dbg](x86_64-linux-dbg)
- - [x86_64-linux-nowallet](x86_64-linux-nowallet)
  - [x86_64-macos](x86_64-macos)
  - [x86_64-win](x86_64-win)
  - [x86_64-win-experimental](x86_64-win-experimental)
@@ -403,10 +401,6 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 #
 
 
-
-
-
-
 #
 #### i686-w64-mingw32:
 ##### *With wallet and Qt-Gui/ static libraries
@@ -415,7 +409,8 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ##### Install additional dependencies for this specific architecture:
 
 ```
-sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key
+sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key  ## : No such file or directory- removed winehq-stable from packages- needs review
+
 ```
 ```
 sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/ubuntu/dists/$OS_FLAVOR/winehq-$OS_FLAVOR.sources
@@ -468,8 +463,12 @@ make -j$(nproc) -C depends HOST=i686-w64-mingw32
 ./configure --prefix=`pwd`/depends/i686-w64-mingw32 --with-gui=qt5
 ```
 ```
-make -j$(nproc)   ## Do not run check 
+make -j$(nproc) check
 ```
+![image](https://github.com/veryengineer/collab/assets/119521071/d618a7f1-885c-4f59-8721-e888da25d9be)
+![image](https://github.com/veryengineer/collab/assets/119521071/5ae49107-caee-4d12-9b30-be2f5e24389c)
+![image](https://github.com/veryengineer/collab/assets/119521071/9c9e0ad0-0d8b-4179-80a1-78c590fd441b)
+
 
 
 #
