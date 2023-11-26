@@ -3,8 +3,7 @@
  - [Global Dependencies](#dependencies) 
  - [Architecture](#architecture)  
 #
-## Specs
-### Machine: 
+## Specs: 
 - Ubuntu Focal Live Server VM (Second test with Ubuntu Legacy Server VM)
    - 4 cores/4G RAM minimum
 
@@ -90,10 +89,12 @@ cd dogecoin
  - [x86_64-win](x86_64-win)
  - [x86_64-win-experimental](x86_64-win-experimental)
  - [x86_64-linux-experimental](x86_64-linux-experimental)
- 
+
+
+# 
 #### i686-pc-linux-gnu:
- 
 ##### *With Qt-Gui and wallet/ static libraries
+#
 
 Clean build cache:
 ```
@@ -143,6 +144,7 @@ qa/pull-tester/rpc-tests.py --coverage
 #
 #### arm-linux-gnueabihf
 ##### *With wallet- NO Qt-Gui/ static libraries
+#
 
 Clean build cache:
 ```
@@ -182,7 +184,9 @@ qemu-arm -E LD_LIBRARY_PATH=/usr/arm-linux-gnueabihf/lib/ /usr/arm-linux-gnueabi
 #
 #### aarch64-linux-experimental:
 ##### *With wallet- NO Qt-Gui/ static libraries
+#
 
+Clean build cache:
 ```
 make distclean
 ```
@@ -215,58 +219,25 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ![image](https://github.com/veryengineer/collab/assets/119521071/78c0a117-95d5-409c-ae4e-ff9f97bf001a)
 
 
-## Name: aarch64-linux-sha512-experimental
-### Host: aarch64-linux-gnu
-#### With wallet- NO Qt Gui/ static 
+#
+#### aarch64-linux-experimental-with-gui
+##### With wallet and Qt-Gui/ static libraries
+#
 
-(Dependencies are static from previous build)
+(Thanks to Xanimo for porting Qt!)
 
-```
-./autogen.sh
-./configure --prefix=`pwd`/depends/aarch64-linux-gnu --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-experimental --with-armv82-crypto --enable-zmq
-```
-```
-make -j$(nproc)
-```
-
-### Test with following script:
-```
-qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
-```
-
-![image](https://github.com/veryengineer/collab/assets/119521071/890c56ae-c987-4cd1-bea3-9a7edec35f3c)
-
-## Name: aarch64-linux
-### Host: aarch64-linux-gnu
-#### With wallet- NO Qt Gui/ static 
-
-
-
-```
-./configure --prefix=`pwd`/depends/aarch64-linux-gnu --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-experimental  --enable-zmq
-```
-```
-make -j$(nproc)
-```
-
-
-### Test with following script:
-```
-qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
-```
-
-![image](https://github.com/veryengineer/collab/assets/119521071/631fe95e-ba0e-4fce-8b0a-fefc6983f326)
-
-## Name: aarch64-linux-experimental-with-gui
-### Host: aarch64-linux-gnu
-#### With wallet and Qt Gui/ static 
-(Thanks to Xanimo for porting Qt)
-
-## Clean previous build and setup git branch:
-
+Clean build cache:
 ```
 make distclean
+```
+
+Remove previous dependencies:
+```
 sudo rm -rf depends/built depends/work depends/sources
+```
+
+```
+sudo apt install g++-aarch64-linux-gnu qemu-user-static qemu-user
 ```
 ```
 git remote add xanimo https://github.com/xanimo/dogecoin
@@ -296,23 +267,105 @@ make -j$(nproc)
 qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
 ```
 
-
 ![image](https://github.com/veryengineer/collab/assets/119521071/b794c298-a688-4c8b-8338-2cf734e172ba)
 ![image](https://github.com/veryengineer/collab/assets/119521071/12ac50d4-d109-4326-8d6e-e49f32dbdf43)
 ## *This is still experimental but this is Armv8 tested on Rockchip 
-(Thanks to EdTubbs for working on and help with CPU cryptography intrinsics)
+(Thanks to EdTubbs for working on and help with CPU cryptography intrinsics!)
 
-## Name: aarch64-linux
-### Host: aarch64-linux-gnu
-#### With wallet and Qt Gui/ static 
+
+#
+#### aarch64-linux-sha512-experimental
+##### *With wallet- NO-Qt Gui/ static libraries
+#
+
+Clean build cache:
+```
+make distclean
+```
+
+Remove previous dependencies:
+```
+sudo rm -rf depends/built depends/work depends/sources
+```
+
+```
+sudo apt install g++-aarch64-linux-gnu qemu-user-static qemu-user
+```
+```
+make -j$(nproc) -C depends HOST=aarch64-linux-gnu LIBTOOL_APP_LDFLAGS="$LIBTOOL_APP_LDFLAGS -all-static -no-undefined" 
+```
+
+```
+./autogen.sh
+```
+```
+./configure --prefix=`pwd`/depends/aarch64-linux-gnu --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-experimental --with-armv82-crypto --enable-zmq
+```
+```
+make -j$(nproc)
+```
+
+### Test with following script:
+```
+qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
+```
+
+![image](https://github.com/veryengineer/collab/assets/119521071/890c56ae-c987-4cd1-bea3-9a7edec35f3c)
+
+#
+#### aarch64-linux
+##### *With wallet- NO-Qt Gui/ static libraries
+#
+
+Clean build cache:
+```
+make distclean
+```
+
+Remove previous dependencies:
+```
+sudo rm -rf depends/built depends/work depends/sources
+```
+
+```
+sudo apt install g++-aarch64-linux-gnu qemu-user-static qemu-user
+```
+
+```
+./configure --prefix=`pwd`/depends/aarch64-linux-gnu --enable-reduce-exports --enable-glibc-back-compat LDFLAGS=-static-libstdc++ --disable-shared --enable-static --enable-experimental  --enable-zmq
+```
+```
+make -j$(nproc)
+```
+
+
+### Test with following script:
+```
+qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
+```
+
+![image](https://github.com/veryengineer/collab/assets/119521071/631fe95e-ba0e-4fce-8b0a-fefc6983f326)
+#
+
+#
+#### aarch64-linux
+##### *With wallet and Qt-Gui/ static libraries
+#
 (Thanks to Xanimo for porting Qt)
 
 
-## Clean previous build and setup git branch:
-
+Clean build cache:
 ```
 make distclean
+```
+
+Remove previous dependencies:
+```
 sudo rm -rf depends/built depends/work depends/sources
+```
+
+```
+sudo apt install g++-aarch64-linux-gnu qemu-user-static qemu-user
 ```
 ```
 git remote add xanimo https://github.com/xanimo/dogecoin
@@ -350,14 +403,14 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 #
 
+#
 #### i686-w64-mingw32:
+##### *With wallet and Qt-Gui/ static libraries
+#
 
 ##### Install additional dependencies for this specific architecture:
 
-```
-git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
-cd dogecoin
-```
+
 ```
 sudo apt install python3 nsis g++-mingw-w64-i686 wine-stable bc wine-binfmt binfmt-support
 ```
@@ -397,12 +450,20 @@ sudo update-binfmts --import /usr/share/binfmts/wine
 ```
 ```
 make distclean
+```
+```
 sudo rm -rf depends/built depends/work depends/sources
 ```
 ```
 make -j$(nproc) -C depends HOST=i686-w64-mingw32
-/autogen.sh
+```
+```
+./autogen.sh
+```
+```
 ./configure --prefix=`pwd`/depends/i686-w64-mingw32 --with-gui=qt5
+```
+```
 make -j$(nproc)   ## Do not run check 
 ```
 
