@@ -1,15 +1,23 @@
-## Machine: Ubuntu Focal x64 VM
+# Dogecoin Core 1.14.7-dev
+ - [Build specs](#specs) 
+ - [Global Dependencies](#dependencies) 
+ - [Architecture](#architecture)  
+#
+## Specs: 
+- Ubuntu Focal Live Server VM (Second test with Ubuntu Legacy Server VM)
+   - 4 cores/4G RAM minimum
+
 ```
 lsb_release -a
 ```
 Distributor ID: Ubuntu
-Description:    Ubuntu 20.04.5 LTS
+Description:    Ubuntu 20.04.5 LTS (Ubuntu 20.04.6 LTS)
 Release:        20.04
 Codename:       focal
 ```
 uname -mrs
 ```
-Linux 5.4.0-167-generic x86_64
+Linux 5.4.0-167-generic x86_64 (Linux 5.4.0-42-generic x86_64)
 ```
 ldd --version
 ```
@@ -21,27 +29,47 @@ Written by Roland McGrath and Ulrich Drepper.
 
 #
 
-## These packages are necessary for everything: 
+## Dependencies:
+### The following packages are necessary for everything: 
 
 ```
-sudo apt-get install autoconf automake make binutils ca-certificates curl faketime git-core libtool pkg-config python bison
-sudo apt install g++-multilib bc python3-zmq
+sudo apt-get install autoconf \
+automake \
+make \
+binutils \
+ca-certificates \
+curl \
+faketime \
+git-core \
+libtool \
+pkg-config \
+python \
+bison \
+g++-multilib \
+bc \
+python3-zmq
+python3-pip -y
 ```
-#
-
-### Clone Dogecoin Core
-
-#### From the terminal in the /home directory:
 
 ```
-git clone https://github.com/dogecoin/dogecoin.git
+git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
 ```
-
-#### Change working directory to dogecoin:
-
 ```
 cd dogecoin
 ```
+
+### Install regression testing dependencies from script:
+```
+./qa/pull-tester/install-deps.sh
+```
+```
+./qa/pull-tester/install-deps.sh -extended
+```
+
+#
+
+## Architecture:
+
 
 
 #### Install build tools and dependencies:
