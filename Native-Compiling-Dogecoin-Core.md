@@ -1,9 +1,33 @@
 # Dogecoin Core 1.14.7-dev
+ - [Build specs](#specs) 
  - [Global Dependencies](#dependencies) 
  - [Architecture](#architecture)  
 #
+## Specs: 
+- Ubuntu Focal Live Server VM (Second test with Ubuntu Legacy Server VM)
+   - 4 cores/4G RAM minimum
 
+```
+lsb_release -a
+```
+Distributor ID: Ubuntu
+Description:    Ubuntu 20.04.5 LTS (Ubuntu 20.04.6 LTS)
+Release:        20.04
+Codename:       focal
+```
+uname -mrs
+```
+Linux 5.4.0-167-generic x86_64 (Linux 5.4.0-42-generic x86_64)
+```
+ldd --version
+```
+ldd (Ubuntu GLIBC 2.31-0ubuntu9.9) 2.31
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Written by Roland McGrath and Ulrich Drepper.
 
+#
 #
 ## Dependencies:
 ### The following packages are necessary for everything: 
