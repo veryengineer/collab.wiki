@@ -89,7 +89,7 @@ cd dogecoin
  - [x86_64-win](x86_64-win)
  - [x86_64-win-experimental](x86_64-win-experimental)
  - [x86_64-linux-experimental](x86_64-linux-experimental)
-
+#
 
 # 
 #### i686-pc-linux-gnu:
@@ -337,9 +337,9 @@ sudo apt install g++-aarch64-linux-gnu qemu-user-static qemu-user
 ```
 make -j$(nproc)
 ```
+#
 
-
-### Test with following script:
+#### Test with following script:
 ```
 qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 src/test/test_dogecoin
 ```
@@ -400,8 +400,12 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ![image](https://github.com/veryengineer/collab/assets/119521071/08c2cf94-f3c1-4189-8cf4-151d16bea61b)
 
 ## *This is still experimental but this is Armv8 tested on Raspberry Pi 3/4
-
 #
+
+
+
+
+
 
 #
 #### i686-w64-mingw32:
@@ -410,7 +414,12 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 ##### Install additional dependencies for this specific architecture:
 
-
+```
+sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key
+```
+```
+sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/ubuntu/dists/$OS_FLAVOR/winehq-$OS_FLAVOR.sources
+```
 ```
 sudo apt install python3 nsis g++-mingw-w64-i686 wine-stable bc wine-binfmt binfmt-support
 ```
@@ -426,12 +435,7 @@ OS_FLAVOR=$(cat /etc/*ease | grep UBUNTU_CODENAME | cut -d "=" -f 2)
 ```
 if [ ! -d "/etc/apt/keyrings" ]; then sudo mkdir -pm755 /etc/apt/keyrings; fi
 ```
-```
-sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key
-```
-```
-sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/ubuntu/dists/$OS_FLAVOR/winehq-$OS_FLAVOR.sources
-```
+
 ```
 sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
 ```
