@@ -83,9 +83,9 @@ cd dogecoin
  - [-aarch64-linux](#aarch64-linux)
 
 ### x86_64:
- - [x86_64-macos](x86_64-macos)
- - [x86_64-win](x86_64-win)
- - [x86_64-win-experimental](x86_64-win-experimental)
+ - [x86_64-macos](#x86_64-macos)
+ - [x86_64-win](#x86_64-win)
+ - [x86_64-win-experimental](#x86_64-win-experimental)
  - [x86_64-linux-experimental](x86_64-linux-experimental)
 #
 
@@ -140,7 +140,7 @@ qa/pull-tester/rpc-tests.py --coverage
 ![image](https://github.com/veryengineer/collab/assets/119521071/1100bacf-9f22-4b34-abc7-c800d03c1a3b)
 
 #
-#### arm-linux-gnueabihf
+#### arm-linux-gnueabihf:
 ##### *With wallet- NO Qt-Gui/ static libraries
 #
 
@@ -218,7 +218,7 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 
 #
-#### aarch64-linux-experimental-with-gui
+#### aarch64-linux-experimental-with-gui:
 ##### With wallet and Qt-Gui/ static libraries
 #
 
@@ -272,7 +272,7 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 
 
 #
-#### aarch64-linux-sha512-experimental
+#### aarch64-linux-sha512-experimental:
 ##### *With wallet- NO-Qt Gui/ static libraries
 #
 
@@ -311,7 +311,7 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ![image](https://github.com/veryengineer/collab/assets/119521071/890c56ae-c987-4cd1-bea3-9a7edec35f3c)
 
 #
-#### aarch64-linux
+#### aarch64-linux:
 ##### *With wallet- NO-Qt Gui/ static libraries
 #
 
@@ -346,7 +346,7 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 #
 
 #
-#### aarch64-linux
+#### aarch64-linux:
 ##### *With wallet and Qt-Gui/ static libraries
 #
 (Thanks to Xanimo for porting Qt)
