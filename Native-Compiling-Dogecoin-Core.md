@@ -1,34 +1,10 @@
 # Dogecoin Core 1.14.7-dev
- - [Build specs](#specs) 
  - [Global Dependencies](#dependencies) 
  - [Architecture](#architecture)  
 #
-## Specs: 
-- Ubuntu Focal Live Server VM (Second test with Ubuntu Legacy Server VM)
-   - 4 cores/4G RAM minimum
 
-```
-lsb_release -a
-```
-Distributor ID: Ubuntu
-Description:    Ubuntu 20.04.5 LTS (Ubuntu 20.04.6 LTS)
-Release:        20.04
-Codename:       focal
-```
-uname -mrs
-```
-Linux 5.4.0-167-generic x86_64 (Linux 5.4.0-42-generic x86_64)
-```
-ldd --version
-```
-ldd (Ubuntu GLIBC 2.31-0ubuntu9.9) 2.31
-Copyright (C) 2020 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-Written by Roland McGrath and Ulrich Drepper.
 
 #
-
 ## Dependencies:
 ### The following packages are necessary for everything: 
 
@@ -50,32 +26,23 @@ bc \
 python3-zmq
 python3-pip -y
 ```
+#### Install native build tools and dependencies:
 
 ```
-git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
-```
-```
-cd dogecoin
-```
-
-### Install regression testing dependencies from script:
-```
-./qa/pull-tester/install-deps.sh
-```
-```
-./qa/pull-tester/install-deps.sh -extended
-```
-
-#
-
-## Architecture:
-
-
-
-#### Install build tools and dependencies:
-
-```
-sudo apt install build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-system-dev libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev libboost-test-dev libboost-thread-dev autoconf binutils-gold ca-certificates curl faketime git-core libtool pkg-config python bison
+sudo apt install build-essential \
+libtool \
+autotools-dev \
+pkg-config \
+libssl-dev \
+libevent-dev \
+bsdmainutils \
+libboost-system-dev \
+libboost-filesystem-dev \
+libboost-chrono-dev \
+libboost-program-options-dev \
+libboost-test-dev \
+libboost-thread-dev \
+binutils-gold -y
 ```
 
 Install optional tools:
@@ -111,24 +78,36 @@ sudo apt update
 sudo apt upgrade
 ```
 #
-# Hosts (Build without sudo and as non-root):
 
+```
+git clone -b 1.14.7-dev https://github.com/dogecoin/dogecoin.git
+```
+```
+cd dogecoin
+```
 
-### Name: x86_64-linux-nowallet
-### Host: x86_64-unknown-linux-gnu
-
+### Install regression testing dependencies from script:
+```
+./qa/pull-tester/install-deps.sh
+```
+```
+./qa/pull-tester/install-deps.sh -extended
+```
 
 #
-#### 
+
+## Architecture:
+
 #
+#### x86_64-linux-nowallet:
+#
+
 
 #### Clean build cache:
 
 ```
 make distclean
 ```
-
-Run autogen: (*Dependencies are installed from packages above when compiling native;)
 
 ```
 ./autogen.sh
