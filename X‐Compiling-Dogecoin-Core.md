@@ -594,7 +594,7 @@ Configure Build options:
 ```
 
 ```
-./configure --prefix=`pwd`/depends/x86_64-w64-mingw32 --enable-gui=qt5
+./configure --prefix=`pwd`/depends/x86_64-w64-mingw32 --enable-experimental --enable-scrypt-sse2 --with-intel-avx2 --with-gui=qt5
 ```
 
 Build and check:
