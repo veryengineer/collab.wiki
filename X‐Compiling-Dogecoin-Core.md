@@ -409,14 +409,14 @@ qemu-aarch64 -E LD_LIBRARY_PATH=/usr/aarch64-linux-gnu/lib/ /usr/aarch64-linux-g
 ##### Install additional dependencies for this specific architecture:
 
 ```
-sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key  ## : No such file or directory- removed winehq-stable from packages- needs review
+## sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key  ## : No such file or directory- needs review
 
 ```
 ```
-sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/ubuntu/dists/$OS_FLAVOR/winehq-$OS_FLAVOR.sources
+## sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/ubuntu/dists/$OS_FLAVOR/winehq-$OS_FLAVOR.sources ## needs review
 ```
 ```
-sudo apt install python3 nsis g++-mingw-w64-i686 wine-stable bc wine-binfmt binfmt-support
+sudo apt install python3 nsis g++-mingw-w64-i686 wine-stable bc wine-binfmt binfmt-support winehq-stable
 ```
 
 #### Setup architecture and compiler:
@@ -583,7 +583,7 @@ sudo rm -rf depends/built depends/work depends/sources
 Build dependencies:
 
 ```
-make -j`nproc` -C depends HOST=x86_64-w64-mingw32 AVX2=1 MINGW=1
+make -j`nproc` -C depends HOST=x86_64-w64-mingw32 MINGW=1 AVX2=1 
 ```
 
 Configure Build options:
@@ -594,7 +594,7 @@ Configure Build options:
 ```
 
 ```
-./configure --prefix=`pwd`/depends/x86_64-w64-mingw32 --enable-experimental --enable-scrypt-sse2 --with-intel-avx2 --with-gui=qt5
+./configure --prefix=`pwd`/depends/x86_64-w64-mingw32 --enable-experimental --enable-scrypt-sse2 --with-gui=qt5 --with-intel-avx2 
 ```
 
 Build and check:
