@@ -112,22 +112,22 @@ Switch to new user:
 su (your username)
 ```
 
-Use wget to grab the current Dogecoin Core 1.14.6 release binary file:
+Use wget to grab the current Dogecoin Core 1.14.7 release binary file:
 
 ```
-sudo wget https://github.com/dogecoin/dogecoin/releases/download/v1.14.6/dogecoin-1.14.6-x86_64-linux-gnu.tar.gz
+sudo wget https://github.com/dogecoin/dogecoin/releases/download/v1.14.7/dogecoin-1.14.7-x86_64-linux-gnu.tar.gz
 ```
 
 Extract the file with tar:
 
 ```
-sudo tar xzf dogecoin-1.14.6-x86_64-linux-gnu.tar.gz
+sudo tar xzf dogecoin-1.14.7-x86_64-linux-gnu.tar.gz
 ```
 
 Install the Dogecoin Core binary:
 
 ```
-su -c 'install -m 0755 -o root -g root -t /usr/local/bin dogecoin-1.14.6/bin/*'
+su -c 'install -m 0755 -o root -g root -t /usr/local/bin dogecoin-1.14.7/bin/*'
 ```
 
 For security, disable root account:
