@@ -210,8 +210,6 @@ To start the Dogecoin Node itself you must first go to "Node Control" tab and sc
 Once done you should be able to see the progress from the "Node Status" tab after about 5 minutes of Initial Block Download (be patient, it takes a second to populate).
 
 
-## Thank you for choosing to run a Dogecoin Node and feel free to register with https://tipmynode.com/ to receive tips for helping support the Network.
-
 ### If you got stuck somewhere in this tutorial or think something needs further clarification please don't hesitate to leave a comment or ask a question and as always....
 
 
