@@ -36,11 +36,11 @@ The Official PiTrezor SD Card Image which can be found [HERE](https://bit.ly/3HZ
 
 *Before continuing please verify the Checksum by opening a terminal in the present working directory and typing the following BEFORE extracting the file:
 ```
-sha256sum pitrezor-raspberrypi4-64-1.12.1.0.zip
+md5sum pitrezor-raspberrypi4-64-1.12.1.0.zip
 ```
 The output should match this:
 ```
-8d518594384076df32950542716171e961b4971194b33e5e7c067d94dbd284e0  pitrezor-raspberrypi4-64-1.12.1.0.zip
+9497443c921375a508bf5429779d7917  pitrezor-raspberrypi4-64-1.12.1.0.zip
 ```
 
 *If for any reason the output does not match DO NOT USE THIS FILE
