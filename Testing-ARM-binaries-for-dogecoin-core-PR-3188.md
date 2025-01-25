@@ -27,5 +27,5 @@ test_dogecoin
 
 1. Make sure tests succeed: `test_dogecoin`
 2. Run bench and save it: `bench_dogecoin > myarch-mydistro-eb0ed9783-bench.csv`
-3. Optionally, sync with the 5M bootstrap (using `-loadblock=path/to/your/bootstrap.dat`). Adding `-debug=bench` will add tons of information to `debug.log` which may be interesting to analyze (but heavy on the effort)
+3. Optionally, sync with the 5M testnet bootstrap (using `-testnet -loadblock=path/to/your/bootstrap.dat`). Adding `-debug=bench` will add tons of information to `debug.log` which may be interesting to analyze (but heavy on the effort)
 
